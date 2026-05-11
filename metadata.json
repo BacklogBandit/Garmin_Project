@@ -1,0 +1,6 @@
+{
+  "name": "PulseMetrics - High Performance Wellness Dashboard",
+  "description": "A modern, clean health dashboard for Garmin data with custom overlays, activity tracking, sleep analysis, and habit correlation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
