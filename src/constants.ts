@@ -1,4 +1,4 @@
-import { WellnessData, InfographicConfig, MetricDefinition } from './types';
+import { WellnessData, InfographicConfig, MetricDefinition } from '../shared/types';
 import { CATEGORIES } from './categories';
 
 export const METRIC_OPTIONS: MetricDefinition[] = [

@@ -6,3 +6,15 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Privacy: Hide the local Garmin database
+data/
+garmin_db.json
+
+# Local Config
+garmin.config.yaml
+
+# Raw Data Security (Credentials & PII)
+Garmin Data 1/
+Extracted_CSV_Sheets/
+JSON Data Available/

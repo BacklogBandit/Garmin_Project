@@ -42,24 +42,25 @@ export interface WellnessData {
   rhr: number;
   maxHr: number;
   minHr: number;
-  avgHr: number;
-  hrv: number;
-  sleepScore: number;
-  sleepStatus: 'Poor' | 'Fair' | 'Good' | 'Excellent';
-  sleepDuration: number; // in hours
-  remDuration: number; // in hours
-  caffeineCups: number;
-  hasAlcohol: boolean;
+  avgHr?: number;
+  hrv?: number;
+  sleepScore?: number;
+  sleepStatus?: 'Poor' | 'Fair' | 'Good' | 'Excellent';
+  sleepDuration?: number; // in hours
+  remDuration?: number; // in hours
+  caffeineCups?: number;
+  hasAlcohol?: boolean;
   caloriesBurned: number;
   intensityMinutes: number;
   intensityGoal: number;
-  respirationHigh: number;
-  respirationLow: number;
-  respirationAvg: number;
+  respirationHigh?: number;
+  respirationLow?: number;
+  respirationAvg?: number;
   distance?: number; // in km
   activityType?: 'Running' | 'Swimming' | 'Gym' | 'Cycling' | 'Walking' | 'Cardio';
-  bedtimeHour: number;
-  wakeTimeHour: number;
+  bedtimeHour?: number;
+  wakeTimeHour?: number;
+  recoveryScore?: number;
 }
 
 export interface ActivityStacked {
@@ -79,11 +80,12 @@ export interface HistoricalWeek {
   peakRhr: number;
 }
 
-export interface SleepDayComparison {
+export type MonthName = 'january' | 'february' | 'march' | 'april' | 'may' | 'june' | 'july' | 'august' | 'september' | 'october' | 'november' | 'december';
+export type Period = `${MonthName} ${number}`;
+
+export type SleepDayComparison = {
   day: string;
-  march: number;
-  april: number;
-}
+} & Partial<Record<Period, number>>;
 
 export interface MetricDefinition {
   id: keyof WellnessData | string;
@@ -100,4 +102,11 @@ export interface InfographicConfig {
   overlayMode: 'Line' | 'Bar' | 'Scatter';
   category: 'Activity Mix' | 'Sleep Stages' | 'Intensity Distribution';
   pinToHome: boolean;
+}
+
+export interface RacePredictions {
+  time5K: number;
+  time10K: number;
+  timeHalf: number;
+  timeMarathon: number;
 }
