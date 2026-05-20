@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   ResponsiveContainer, AreaChart, BarChart, XAxis, YAxis, 
-  Tooltip, Area, Bar, Legend, Cell 
+  Tooltip, Area, Bar, Legend, Cell, CartesianGrid
 } from 'recharts';
 import { 
   Moon, Zap, Sparkles, TrendingUp, Filter, ChevronDown, Check,
@@ -138,7 +138,7 @@ export default function SleepDashboard({
 
         {/* RECOVERY CORRELATION */}
         {!isHidden('sleep-recovery') && (
-          <Card className={`col-span-12 lg:col-span-8 bg-white border-slate-100 shadow-xl p-8 rounded-[40px] transition-all ${!isPinned('sleep-recovery') ? 'opacity-50 grayscale scale-[0.98]' : ''}`}>
+          <Card className={`col-span-12 lg:col-span-12 bg-white border-slate-100 shadow-xl p-8 rounded-[40px] transition-all ${!isPinned('sleep-recovery') ? 'opacity-50 grayscale scale-[0.98]' : ''}`}>
              <SectionHeader 
                title="Recovery Correlation" 
                tooltip="Cross-analyzing Sleep Score with Resting Heart Rate trends."
@@ -146,38 +146,11 @@ export default function SleepDashboard({
                onPin={() => togglePin('sleep-recovery')}
                onEdit={() => handleEditSystemItem('sleep-recovery')}
              />
-             <div className="h-[300px] mt-8">
+             <div className="h-[350px] mt-8">
                <SleepPerformanceChart data={mockWellnessData.slice(0, 14)} showHRV={showHRV} />
              </div>
           </Card>
         )}
-
-        <div className="col-span-12 lg:col-span-4 space-y-8">
-           <AIInsightCard 
-             title="Sleep Logic"
-             insight="Late caffeine intake (after 4PM) is correlating with a 15% reduction in REM sleep depth."
-             icon={Sparkles}
-             colorClass="bg-gradient-to-br from-indigo-700 to-slate-900 shadow-xl"
-           />
-           <Card className="bg-slate-50 border-none p-6">
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Correlation Matrix</p>
-              <div className="space-y-4">
-                 {[
-                   { factor: 'Steps vs Sleep', correlation: '+0.82', status: 'Strongly Positive' },
-                   { factor: 'RHR vs REM', correlation: '-0.45', status: 'Moderate Negative' },
-                   { factor: 'HRV vs Recovery', correlation: '+0.91', status: 'Critical Match' }
-                 ].map(f => (
-                   <div key={f.factor} className="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-100">
-                      <span className="text-[10px] font-black text-slate-900 uppercase">{f.factor}</span>
-                      <div className="text-right">
-                         <p className={`text-xs font-black ${f.correlation.startsWith('+') ? 'text-emerald-500' : 'text-rose-500'}`}>{f.correlation}</p>
-                         <p className="text-[8px] font-bold text-slate-400 uppercase">{f.status}</p>
-                      </div>
-                   </div>
-                 ))}
-              </div>
-           </Card>
-        </div>
 
         {/* CIRCADIAN CONSISTENCY */}
         {!isHidden('sleep-circadian') && (

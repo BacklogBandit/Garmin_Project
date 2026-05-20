@@ -6,6 +6,7 @@ interface SleepConsistencyChartProps {
   data: any[];
   avgBedtime?: number;
   avgWakeTime?: number;
+  avgConsistency?: any;
   height?: string | number;
   showAverages?: boolean;
 }

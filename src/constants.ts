@@ -29,6 +29,7 @@ export const CHART_TYPES = ['Line', 'Bar', 'Area', 'Donut', 'Pie'] as const;
 export const TIME_HORIZONS = ['7D', '30D', '3M', '6M'] as const;
 
 export const DEFAULT_CONFIG: InfographicConfig = {
+  id: 0,
   title: 'Biometric Correlation Study',
   chartType: 'Line',
   xAxis: '7D',
@@ -105,6 +106,8 @@ export const COLORS = {
   green: "#86efac",   // Pastel Green
   purple: "#d8b4fe",
   rose: "#fda4af",
+  run: "#fda4af",     // Added
+  walk: "#bef264",    // Added
   amber: "#fde047",   // Pastel Yellow
   orange: "#fdba74",
   maroon: "#be123c",

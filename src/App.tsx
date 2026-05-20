@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Zap, User, Home, Moon, Activity, Calendar, Sparkles
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { WellnessData, Segment, ActivityLog, InfographicConfig } from '../shared/types';
 import { mockWellnessData, mockActivityStacked, mockSleepComparison, mockActivityLogs } from './mockData';
 import { 
@@ -21,8 +21,6 @@ import ActivityDashboard from './features/activity/ActivityDashboard';
 import WellnessCalendar from './features/calendar/WellnessCalendar';
 import InfographicCreator from './features/infographic/InfographicCreator';
 import UniversalChart from './components/charts/UniversalChart';
-import AIInsightBox from './components/AIInsightBox';
-
 // --- Main App ---
 
 export default function App() {
@@ -187,6 +185,37 @@ export default function App() {
     return mockActivityLogs.filter(log => new Date(log.date) >= cutoff);
   }, [timeFilter]);
 
+  const sleepConsistencyData = useMemo(() => {
+    return filteredWellnessData.map(day => ({
+      day: day.day,
+      date: day.date,
+      bedtimeHour: day.bedtimeHour || 23,
+      wakeTimeHour: day.wakeTimeHour || 7,
+      bedtimeStr: day.bedtimeHour ? `${day.bedtimeHour}:00` : '23:00',
+      wakeTimeStr: day.wakeTimeHour ? `${day.wakeTimeHour}:00` : '07:00',
+      range: [day.bedtimeHour || 23, (day.wakeTimeHour || 7) + 24] // Simplified range for chart
+    }));
+  }, [filteredWellnessData]);
+
+  const avgConsistency = useMemo(() => {
+    if (sleepConsistencyData.length === 0) return { bedtimeStr: '00:00', wakeTimeStr: '00:00' };
+    const avgBedtime = sleepConsistencyData.reduce((acc, d) => acc + d.bedtimeHour, 0) / sleepConsistencyData.length;
+    const avgWakeTime = sleepConsistencyData.reduce((acc, d) => acc + d.wakeTimeHour, 0) / sleepConsistencyData.length;
+    
+    const formatH = (h: number) => {
+      const hh = Math.floor(h);
+      const mm = Math.round((h % 1) * 60);
+      return `${hh}:${mm < 10 ? '0' + mm : mm}`;
+    };
+
+    return {
+      bedtimeStr: formatH(avgBedtime),
+      wakeTimeStr: formatH(avgWakeTime),
+      avgBedtime,
+      avgWakeTime
+    };
+  }, [sleepConsistencyData]);
+  
   const filteredActivityCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     filteredWellnessData.forEach(day => {
@@ -239,61 +268,23 @@ export default function App() {
   const renderSavedCharts = (section: string) => {
     const charts = savedCharts[section] || [];
     if (charts.length === 0) return null;
-    
+
     return (
-      <div className="grid grid-cols-12 gap-6 mt-10">
-        {charts.map((chart) => {
-          const isPinnedToHome = section !== 'Home' && savedCharts.Home.some(c => c.id === chart.id);
-          const isMenuOpen = activeMenuId === chart.id;
-          
-          return (
-            <Card key={chart.id} className="col-span-12 lg:col-span-6 bg-white border-slate-100 shadow-xl p-8 rounded-[32px] group relative overflow-visible">
+      <div className="grid grid-cols-12 gap-8 mb-12">
+        {charts.map(chart => (
+          <div key={chart.id} className="col-span-12 md:col-span-6">
+            <Card className="bg-white border-slate-200 p-8 rounded-[2.5rem]">
               <SectionHeader 
                 title={chart.title} 
                 tooltip={`Saved ${chart.chartType} infographic.`}
-                pinned={isPinnedToHome || section === 'Home'}
-                onPin={(e) => handlePinToHome(e, chart, section)}
+                pinned={pinnedItems.includes(chart.id.toString())}
+                onPin={(e) => togglePin(chart.id.toString())}
                 onEdit={() => handleEditInfographic(chart, section)}
                 onDelete={() => handleDeleteInfographic(chart.id, section)}
-                isMenuOpen={isMenuOpen}
-                onMenuToggle={(e) => {
-                  e.stopPropagation();
-                  setActiveMenuId(isMenuOpen ? null : chart.id);
-                }}
               />
-              <UniversalChart config={chart} data={mockWellnessData.slice(0, 10)} height={280} />
-              <div className="mt-4 flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
-               <div className="flex gap-4">
-                  {chart.chartType !== 'Donut' && chart.chartType !== 'Pie' ? (
-                    <>
-                      <div className="flex items-center gap-1.5 font-black text-[9px] text-slate-400 uppercase">
-                         <div className="w-1.5 h-1.5 rounded-full bg-sky-300" /> {chart.primaryMetric}
-                      </div>
-                      {chart.secondaryMetric && (
-                        <div className="flex items-center gap-1.5 font-black text-[9px] text-slate-400 uppercase">
-                           <div className="w-1.5 h-1.5 rounded-full bg-rose-300" /> {chart.secondaryMetric}
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <div className="flex items-center gap-1.5 font-black text-[9px] text-slate-400 uppercase">
-                       <div className="w-1.5 h-1.5 rounded-full bg-indigo-300" /> {chart.category}
-                    </div>
-                  )}
-        {charts.map(chart => (
-           <div key={chart.id} className="col-span-12 md:col-span-6">
-              <Card className="bg-white border-slate-200 p-8 rounded-[2.5rem]">
-                <SectionHeader 
-                  title={chart.title} 
-                  id={chart.id.toString()}
-                  isPinned={pinnedItems.includes(chart.id.toString())}
-                  onPin={() => togglePin(chart.id.toString())}
-                  onEdit={() => handleEditInfographic(chart, section)}
-                  onDelete={() => handleDeleteInfographic(chart.id, section)}
-                />
-                <UniversalChart config={chart} data={filteredWellnessData} height={300} />
-              </Card>
-           </div>
+              <UniversalChart config={chart} data={filteredWellnessData} height={300} />
+            </Card>
+          </div>
         ))}
       </div>
     );
@@ -339,10 +330,8 @@ export default function App() {
               <Zap size={22} fill="white" />
            </div>
            <div>
-              <span className="text-xl font-black block tracking-tighter leading-none text-slate-900">PulseSync</span>
-              <span className="text-[9px] font-black uppercase text-blue-500 tracking-widest mt-1.5 flex items-center gap-1">
-                <Sparkles size={10} /> Pro Insight
-              </span>
+              <span className="text-xl font-black block tracking-tighter leading-none text-slate-900 uppercase">PulseSync</span>
+              <span className="text-[10px] font-black text-blue-500 uppercase tracking-[0.2em] mt-1 block">PRO INSIGHT</span>
            </div>
         </div>
         <div className="px-6 mb-8">
@@ -357,6 +346,9 @@ export default function App() {
                  <p className="text-[10px] text-slate-500 font-bold tracking-tight">Personalized Engine Active</p>
               </div>
            </div>
+        </div>
+        <div className="px-8 mb-4">
+           <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Core Dimensions</p>
         </div>
         <nav className="flex-1 px-6 space-y-2">
           {navItems.map(item => (
@@ -406,14 +398,6 @@ export default function App() {
         <div className="flex-1 overflow-y-auto p-12 scrollbar-none">
            <AnimatePresence mode="wait">
               <motion.div key={activeSegment} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
-                {activeSegment !== 'Infographic' && (
-                  <div className="mb-10">
-                    <AIInsightBox 
-                      data={filteredWellnessData} 
-                      context={`${activeSegment} Analysis (${timeFilter})`} 
-                    />
-                  </div>
-                )}
 
                 {activeSegment === 'Home' && (
                   <HomeDashboard 

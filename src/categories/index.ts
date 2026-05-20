@@ -1,4 +1,4 @@
-import { InfographicConfig } from '../types';
+import { InfographicConfig } from '../../shared/types';
 
 export const CATEGORIES = ['Activity Mix', 'Sleep Stages', 'Intensity Distribution'] as const;
 

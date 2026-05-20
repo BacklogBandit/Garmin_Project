@@ -22,23 +22,25 @@ export const SectionHeader = ({
   onDelete,
   isMenuOpen,
   onMenuToggle,
-  extraControls
+  extraControls,
+  dark = false
 }: { 
   title: string, 
-  tooltip: string, 
+  tooltip?: string, 
   pinned?: boolean, 
   onPin?: (e: React.MouseEvent) => void,
   onEdit?: () => void,
   onDelete?: () => void,
   isMenuOpen?: boolean,
   onMenuToggle?: (e: React.MouseEvent) => void,
-  extraControls?: React.ReactNode
+  extraControls?: React.ReactNode,
+  dark?: boolean
 }) => (
-  <div className="flex justify-between items-start mb-6 relative z-[50]">
+  <div className={`flex justify-between items-start mb-6 relative z-[50]`}>
     <div className="flex flex-col min-w-0 flex-1">
       <div className="flex items-center">
-        <h3 className="text-lg font-bold text-slate-800 truncate">{title}</h3>
-        <TooltipIcon content={tooltip} />
+        <h3 className={`text-lg font-bold truncate ${dark ? 'text-white' : 'text-slate-800'}`}>{title}</h3>
+        {tooltip && <TooltipIcon content={tooltip} />}
       </div>
       {extraControls && <div className="mt-2">{extraControls}</div>}
     </div>
@@ -49,66 +51,62 @@ export const SectionHeader = ({
             e.stopPropagation();
             onPin(e);
           }}
-          className={`p-2.5 rounded-xl border transition-all cursor-pointer ${pinned ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30' : 'bg-white border-slate-200 text-slate-400 hover:text-blue-600 hover:bg-white shadow-sm hover:border-blue-200'}`}
+          className={`p-2.5 rounded-xl border transition-all cursor-pointer ${pinned ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30' : (dark ? 'bg-white/10 border-white/20 text-white/40 hover:text-white hover:bg-white/20' : 'bg-white border-slate-200 text-slate-400 hover:text-blue-600 hover:bg-white shadow-sm hover:border-blue-200')}`}
           title={pinned ? "Unpin from Home" : "Pin to Home"}
         >
           <Pin size={16} fill={pinned ? 'currentColor' : 'none'} strokeWidth={2.5} />
         </button>
       )}
       
-      <div className="relative">
-        <button 
-          onClick={(e) => {
-            e.stopPropagation();
-            if (onMenuToggle) onMenuToggle(e);
-          }}
-          className={`p-2.5 rounded-xl border transition-all cursor-pointer shadow-sm ${isMenuOpen ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-900 hover:bg-white hover:border-slate-400'}`}
-        >
-          <MoreVertical size={16} strokeWidth={2.5} />
-        </button>
-        
-        {isMenuOpen && (
-          <div 
-            className="absolute right-0 mt-3 w-52 bg-white border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-2xl overflow-hidden py-2 z-[100] animate-in fade-in zoom-in duration-200"
-            onClick={(e) => e.stopPropagation()}
+      {(onEdit || onDelete || onMenuToggle) && (
+        <div className="relative">
+          <button 
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onMenuToggle) onMenuToggle(e);
+            }}
+            className={`p-2.5 rounded-xl border transition-all cursor-pointer shadow-sm ${isMenuOpen ? (dark ? 'bg-white border-white text-slate-900' : 'bg-slate-900 border-slate-900 text-white') : (dark ? 'bg-white/10 border-white/20 text-white/40 hover:text-white hover:bg-white/20' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-900 hover:bg-white hover:border-slate-400')}`}
           >
-            {onEdit && (
-              <button 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onEdit();
-                }}
-                className="w-full text-left px-5 py-3.5 text-[10px] font-black uppercase text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors group"
-              >
-                <div className="p-1.5 bg-slate-100 rounded-lg text-slate-400 group-hover:text-blue-500 transition-colors">
-                  <Pencil size={14} />
-                </div>
-                Edit Configuration
-              </button>
-            )}
-            {onDelete && (
-              <button 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDelete();
-                }}
-                className="w-full text-left px-5 py-3.5 text-[10px] font-black uppercase text-rose-600 hover:bg-rose-50 flex items-center gap-3 transition-colors group border-t border-slate-50"
-              >
-                <div className="p-1.5 bg-rose-50 rounded-lg text-rose-400 group-hover:text-rose-600 transition-colors">
-                  <Trash2 size={14} />
-                </div>
-                {onDelete.name === 'hide' ? 'Hide from View' : 'Delete Permanently'}
-              </button>
-            )}
-            {!onEdit && !onDelete && (
-              <div className="px-5 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest bg-slate-50/50 flex items-center gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-slate-300 animate-pulse" />
-                Protected Content
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+            <MoreVertical size={16} strokeWidth={2.5} />
+          </button>
+          
+          {isMenuOpen && (
+            <div 
+              className="absolute right-0 mt-3 w-52 bg-white border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-2xl overflow-hidden py-2 z-[100] animate-in fade-in zoom-in duration-200"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {onEdit && (
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEdit();
+                  }}
+                  className="w-full text-left px-5 py-3.5 text-[10px] font-black uppercase text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors group"
+                >
+                  <div className="p-1.5 bg-slate-100 rounded-lg text-slate-400 group-hover:text-blue-500 transition-colors">
+                    <Pencil size={14} />
+                  </div>
+                  Edit Configuration
+                </button>
+              )}
+              {onDelete && (
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDelete();
+                  }}
+                  className="w-full text-left px-5 py-3.5 text-[10px] font-black uppercase text-rose-600 hover:bg-rose-50 flex items-center gap-3 transition-colors group border-t border-slate-50"
+                >
+                  <div className="p-1.5 bg-rose-50 rounded-lg text-rose-400 group-hover:text-rose-600 transition-colors">
+                    <Trash2 size={14} />
+                  </div>
+                  Delete Permanently
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   </div>
 );

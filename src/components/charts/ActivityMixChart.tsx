@@ -4,15 +4,15 @@ import { COLORS } from '../../constants';
 import { CustomChartTooltip } from '../UIComponents';
 
 interface ActivityMixChartProps {
-  data: any[];
+  activityCounts: any[];
   height?: string | number;
 }
 
-export default function ActivityMixChart({ data, height = '100%' }: ActivityMixChartProps) {
+export default function ActivityMixChart({ activityCounts, height = '100%' }: ActivityMixChartProps) {
   return (
     <div style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} layout="vertical" margin={{ left: 0, right: 40, top: 0, bottom: 0 }}>
+        <BarChart data={activityCounts} layout="vertical" margin={{ left: 0, right: 40, top: 0, bottom: 0 }}>
           <XAxis type="number" hide />
           <YAxis 
             dataKey="type" 

@@ -2,90 +2,137 @@ import { GarminUDSData, GarminSleepData, GarminActivityData, GarminRacePredictio
 import { WellnessData, ActivityLog, RacePredictions } from '../../shared/types';
 import { config } from '../config/index.js';
 
-export function adaptGarminToWellness(uds: GarminUDSData, sleep: GarminSleepData, hrvValue: number): WellnessData {
-  const totalSleepSeconds = sleep.deepSleepSeconds + sleep.lightSleepSeconds + sleep.remSleepSeconds;
+export function adaptGarminToWellness(
+  uds: GarminUDSData,
+  sleep: GarminSleepData,
+  hrvValue: number | null,
+  alcoholConsumed: boolean,
+  caffeineConsumed: boolean,
+  exerciseLogged: boolean
+): WellnessData {
+  const dayOfWeek = new Date(uds.calendarDate).toLocaleDateString('en-US', { weekday: 'short' });
+  const totalSleepSeconds = sleep ? (sleep.deepSleepSeconds + sleep.lightSleepSeconds + sleep.remSleepSeconds) : 0;
   
   return {
-    day: new Date(uds.calendarDate).toLocaleDateString('en-US', { weekday: 'short' }),
+    // New Schema Alignment
     date: uds.calendarDate,
+    dayOfWeek,
+    totalSteps: uds.totalSteps || 0,
+    dailyStepGoal: uds.dailyStepGoal || 10000,
+    restingHeartRate: uds.restingHeartRate || 0,
+    maxHeartRate: uds.maxHeartRate || 0,
+    minHeartRate: uds.minHeartRate || 0,
+    maxAvgHeartRate: uds.maxAvgHeartRate || uds.maxHeartRate || 0,
+    minAvgHeartRate: uds.minAvgHeartRate || uds.minHeartRate || 0,
+    totalKilocalories: uds.totalKilocalories || 0,
+    userIntensityMinutesGoal: uds.userIntensityMinutesGoal || 150,
+    moderateIntensityMinutes: uds.moderateIntensityMinutes || 0,
+    vigorousIntensityMinutes: uds.vigorousIntensityMinutes || 0,
+    overallScore: sleep?.sleepScores?.overallScore ?? null,
+    durationScore: sleep?.sleepScores?.durationScore ?? null,
+    remScore: sleep?.sleepScores?.remScore ?? null,
+    remDurationMinutes: sleep ? Math.round(sleep.remSleepSeconds / 60) : 0,
+    deepDurationMinutes: sleep ? Math.round(sleep.deepSleepSeconds / 60) : 0,
+    lightDurationMinutes: sleep ? Math.round(sleep.lightSleepSeconds / 60) : 0,
+    hrv: hrvValue,
+    alcoholConsumed,
+    caffeineConsumed,
+    exerciseLogged,
+
+    // Compatibility fields for current React UI components
+    day: dayOfWeek,
     fullDate: uds.calendarDate,
-    steps: uds.totalSteps,
-    stepGoal: uds.dailyStepGoal,
-    rhr: uds.restingHeartRate,
-    maxHr: uds.maxHeartRate,
-    minHr: uds.minHeartRate,
-    avgHr: Math.round((uds.maxHeartRate + uds.minHeartRate) / 2),
-    hrv: hrvValue, 
-    sleepScore: sleep.sleepScores.overallScore,
-    sleepStatus: mapGarminFeedbackToStatus(sleep.sleepScores.feedback),
-    recoveryScore: sleep.sleepScores.recoveryScore,
-    sleepDuration: Number((totalSleepSeconds / 3600).toFixed(1)), // Convert to hours
-    remDuration: Number((sleep.remSleepSeconds / 3600).toFixed(1)),
-    caffeineCups: config.adapter_defaults.default_caffeine_cups, 
-    hasAlcohol: config.adapter_defaults.default_alcohol_status,
-    caloriesBurned: uds.totalKilocalories,
-    intensityMinutes: uds.moderateIntensityMinutes + (uds.vigorousIntensityMinutes * 2),
-    intensityGoal: uds.userIntensityMinutesGoal,
-    respirationHigh: sleep.highestRespiration,
-    respirationLow: sleep.lowestRespiration,
-    respirationAvg: sleep.averageRespiration,
-    bedtimeHour: config.adapter_defaults.fallback_bedtime_hour,
-    wakeTimeHour: config.adapter_defaults.fallback_wake_hour,
+    steps: uds.totalSteps || 0,
+    stepGoal: uds.dailyStepGoal || 10000,
+    rhr: uds.restingHeartRate || 0,
+    avgHr: Math.round(((uds.maxHeartRate || 0) + (uds.minHeartRate || 0)) / 2),
+    sleepScore: sleep?.sleepScores?.overallScore ?? null,
+    sleepStatus: mapGarminFeedbackToStatus(sleep?.sleepScores?.feedback || ''),
+    sleepDuration: Number((totalSleepSeconds / 3600).toFixed(1)),
+    remDuration: sleep ? Number((sleep.remSleepSeconds / 3600).toFixed(1)) : 0,
+    caffeineCups: caffeineConsumed ? 1 : 0,
+    hasAlcohol: alcoholConsumed,
+    caloriesBurned: uds.totalKilocalories || 0,
+    intensityMinutes: (uds.moderateIntensityMinutes || 0) + (uds.vigorousIntensityMinutes || 0),
+    intensityGoal: uds.userIntensityMinutesGoal || 150,
+    respirationHigh: sleep?.highestRespiration || 0,
+    respirationLow: sleep?.lowestRespiration || 0,
+    respirationAvg: sleep?.averageRespiration || 0,
+    bedtimeHour: sleep?.sleepStartTimestampGMT ? new Date(sleep.sleepStartTimestampGMT).getUTCHours() : 0,
+    wakeTimeHour: sleep?.sleepEndTimestampGMT ? new Date(sleep.sleepEndTimestampGMT).getUTCHours() : 0,
+    recoveryScore: sleep?.sleepScores?.recoveryScore || 0,
   };
 }
 
 function mapGarminFeedbackToStatus(feedback: string): 'Poor' | 'Fair' | 'Good' | 'Excellent' {
   if (!feedback) return 'Fair';
-  if (feedback.includes('EXCELLENT')) return 'Excellent';
-  if (feedback.includes('GOOD')) return 'Good';
+  if (feedback.includes('EXCELLENT') || feedback.includes('POSITIVE_RECOVERING')) return 'Excellent';
+  if (feedback.includes('GOOD') || feedback.includes('POSITIVE')) return 'Good';
   if (feedback.includes('FAIR')) return 'Fair';
   return 'Poor';
 }
 
-export function adaptGarminActivity(garminActivity: GarminActivityData): ActivityLog {
+export function adaptGarminActivity(act: GarminActivityData): ActivityLog {
   const typeMap: Record<string, any> = {
     running: 'Running',
     swimming: 'Swimming',
     walking: 'Walking',
     strength_training: 'Gym',
-    cycling: 'Cardio'
+    cycling: 'Cycling',
+    cardio: 'Cardio'
   };
 
-  const durationSec = garminActivity.duration / 1000;
-  const minutes = Math.floor(durationSec / 60);
-  const seconds = Math.floor(durationSec % 60);
+  const durationSec = act.duration / 1000;
+  const h = Math.floor(durationSec / 3600);
+  const m = Math.floor((durationSec % 3600) / 60);
+  const s = Math.floor(durationSec % 60);
+  const durationStr = h > 0 
+    ? `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
+    : `${m}:${s.toString().padStart(2, '0')}`;
+
+  const distanceKm = Number((act.distance / 100000).toFixed(3)); // cm to km
+  const dateStr = new Date(act.startTimeLocal).toISOString().split('T')[0];
   
   // Calculate pace in mm:ss /km from m/s
   let paceStr = '';
-  if (garminActivity.avgSpeed > 0) {
-    const secondsPerKm = 1000 / garminActivity.avgSpeed;
+  if (act.avgSpeed > 0) {
+    const secondsPerKm = 1000 / act.avgSpeed;
     const paceMins = Math.floor(secondsPerKm / 60);
     const paceSecs = Math.floor(secondsPerKm % 60);
     paceStr = `${paceMins}:${paceSecs.toString().padStart(2, '0')} /km`;
   }
   
   return {
-    id: garminActivity.activityId.toString(),
-    type: typeMap[garminActivity.activityType] || 'Cardio',
-    title: garminActivity.name,
-    date: new Date(garminActivity.startTimeLocal).toISOString().split('T')[0],
-    duration: `${minutes}:${seconds.toString().padStart(2, '0')}`,
+    id: act.activityId.toString(),
+    activityId: act.activityId.toString(),
+    type: typeMap[act.activityType] || 'Cardio',
+    activityType: act.activityType,
+    title: act.name,
+    activityName: act.name,
+    date: dateStr,
+    Date: dateStr,
+    timestamp: new Date(act.startTimeLocal).toISOString(),
+    duration: durationStr,
     durationMinutes: Math.round(durationSec / 60),
-    distance: Number((garminActivity.distance / 100000).toFixed(2)), // cm to km
-    avgHr: garminActivity.avgHr,
-    maxHr: garminActivity.maxHr,
-    minHr: garminActivity.minHr,
-    kcal: Math.round(garminActivity.calories),
-    activeKcal: Math.round(garminActivity.calories - (garminActivity.bmrCalories || 0)),
-    restingKcal: Math.round(garminActivity.bmrCalories || 0),
-    relativeEffort: Math.round(garminActivity.avgHr / 10), // Mock relative effort
+    distance: distanceKm,
+    avgHr: act.avgHr || 0,
+    maxHr: act.maxHr || 0,
+    minHr: act.minHr || 0,
+    kcal: Math.round(act.calories || 0),
+    totalKilocalories: Math.round(act.calories || 0),
+    activeKcal: Math.round((act.calories || 0) - (act.bmrCalories || 0)),
+    restingKcal: Math.round(act.bmrCalories || 0),
+    relativeEffort: Math.round(act.avgHr / 10),
+    aerobicTrainingEffect: act.aerobicTrainingEffect || 0,
+    anerobicTrainingEffect: act.anaerobicTrainingEffect || 0,
+    vO2MaxValue: act.vO2MaxValue || null,
     pace: paceStr,
-    avgCadence: garminActivity.avgRunCadence,
-    maxCadence: garminActivity.maxRunCadence,
-    avgPower: garminActivity.avgPower,
-    maxPower: garminActivity.maxPower,
-    elevationGain: garminActivity.elevationGain,
-    timeSeries: [] // Requires separate timeseries JSON
+    avgCadence: act.avgRunCadence,
+    maxCadence: act.maxRunCadence,
+    avgPower: act.avgPower,
+    maxPower: act.maxPower,
+    elevationGain: act.elevationGain,
+    timeSeries: []
   };
 }
 

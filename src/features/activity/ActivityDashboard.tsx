@@ -26,6 +26,22 @@ export default function ActivityDashboard({
 }: ActivityDashboardProps) {
   const selectedActivity = mockActivityLogs.find(a => a.id === selectedActivityId);
 
+  const runningLogs = mockActivityLogs.filter(a => a.type === 'Running' && a.distance && a.durationMinutes);
+  const bestPace = runningLogs.length > 0 ? Math.min(...runningLogs.map(a => a.durationMinutes / a.distance!)) : 5.5; // default 5:30 pace
+  
+  const formatTime = (mins: number) => {
+    const h = Math.floor(mins / 60);
+    const m = Math.floor(mins % 60);
+    const s = Math.round((mins * 60) % 60);
+    return h > 0 ? `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}` : `${m}:${s.toString().padStart(2, '0')}`;
+  };
+
+  const predictions = {
+    fiveK: formatTime(bestPace * 5),
+    tenK: formatTime(bestPace * 10),
+    half: formatTime(bestPace * 21.1)
+  };
+
   const renderActivityFeed = () => (
     <div className="space-y-10">
       {/* Top Row: Prediction Cards */}
@@ -33,22 +49,22 @@ export default function ActivityDashboard({
         <Card className="bg-sky-50 border-none shadow-sm group hover:shadow-md transition-all">
           <p className="text-[10px] font-black text-sky-600 uppercase tracking-[0.2em] mb-4">Predicted 5K</p>
           <div className="flex items-baseline gap-2">
-            <p className="text-4xl font-black text-slate-900 tracking-tighter">22:45</p>
-            <span className="text-[10px] font-black text-sky-500 uppercase">Top 12%</span>
+            <p className="text-4xl font-black text-slate-900 tracking-tighter">{predictions.fiveK}</p>
+            <span className="text-[10px] font-black text-sky-500 uppercase">Based on best pace</span>
           </div>
         </Card>
         <Card className="bg-green-50 border-none shadow-sm group hover:shadow-md transition-all">
           <p className="text-[10px] font-black text-green-600 uppercase tracking-[0.2em] mb-4">Predicted 10K</p>
           <div className="flex items-baseline gap-2">
-            <p className="text-4xl font-black text-slate-900 tracking-tighter">48:10</p>
-            <span className="text-[10px] font-black text-green-500 uppercase">-1.2 min</span>
+            <p className="text-4xl font-black text-slate-900 tracking-tighter">{predictions.tenK}</p>
+            <span className="text-[10px] font-black text-green-500 uppercase">Trend: Stable</span>
           </div>
         </Card>
         <Card className="bg-purple-50 border-none shadow-sm group hover:shadow-md transition-all">
           <p className="text-[10px] font-black text-purple-600 uppercase tracking-[0.2em] mb-4">Predicted Half</p>
           <div className="flex items-baseline gap-2">
-            <p className="text-4xl font-black text-slate-900 tracking-tighter">1:48:30</p>
-            <span className="text-[10px] font-black text-purple-500 uppercase">Steady PR</span>
+            <p className="text-4xl font-black text-slate-900 tracking-tighter">{predictions.half}</p>
+            <span className="text-[10px] font-black text-purple-500 uppercase">Target Goal</span>
           </div>
         </Card>
       </div>
@@ -105,7 +121,7 @@ export default function ActivityDashboard({
                   </div>
                   <div>
                     <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">{activity.distance ? 'Distance' : 'Calories'}</p>
-                    <p className="text-lg font-black text-slate-900 tracking-tighter leading-none">{activity.distance ? `${activity.distance}km` : `${activity.kcal}kcal`}</p>
+                    <p className="text-lg font-black text-slate-900 tracking-tighter leading-none">{activity.distance ? `${activity.distance.toFixed(2)}km` : `${Math.round(activity.kcal)}kcal`}</p>
                   </div>
                   <div className="mt-2">
                     <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">AVG HEART RATE</p>

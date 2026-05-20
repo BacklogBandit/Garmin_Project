@@ -1,5 +1,5 @@
 import React from 'react';
-import { ResponsiveContainer, ComposedChart, CartesianGrid, XAxis, YAxis, Tooltip, Bar, Line } from 'recharts';
+import { ResponsiveContainer, ComposedChart, CartesianGrid, XAxis, YAxis, Tooltip, Bar, Line, Area } from 'recharts';
 import { WellnessData } from '../../../shared/types';
 import { COLORS } from '../../constants';
 import { CustomChartTooltip, BeerMugLabel } from '../UIComponents';
@@ -47,24 +47,23 @@ export default function SleepPerformanceChart({
             tick={{ fontSize: 10, fontWeight: 700 }} 
             unit="h"
           />
+          <defs>
+            <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={COLORS.blue} stopOpacity={0.3}/>
+              <stop offset="95%" stopColor={COLORS.blue} stopOpacity={0}/>
+            </linearGradient>
+          </defs>
           <Tooltip content={<CustomChartTooltip />} />
-          <Bar 
-            yAxisId="score" 
-            name="Sleep Duration" 
-            dataKey="sleepDuration" 
-            fill={COLORS.blue} 
-            opacity={0.2} 
-            radius={[4, 4, 0, 0]} 
-          />
-          <Line 
+          <Area 
             yAxisId="score" 
             name="Sleep Score" 
             type="monotone" 
             dataKey="sleepScore" 
             stroke={COLORS.blue} 
             strokeWidth={4} 
-            dot={{ r: 5 }} 
-            label={showHabits ? <BeerMugLabel data={data} offset={40} /> : undefined}
+            fillOpacity={1} 
+            fill="url(#colorScore)"
+            dot={{ r: 5, fill: COLORS.blue, strokeWidth: 2, stroke: '#fff' }}
           />
           
           {showRHR && (

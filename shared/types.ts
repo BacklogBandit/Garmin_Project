@@ -10,53 +10,84 @@ export interface ActivityTimeSeries {
 }
 
 export interface ActivityLog {
-  id: string;
-  type: 'Running' | 'Swimming' | 'Gym' | 'Walking' | 'Cardio' | 'Strength';
+  id: string; // Keep as string (internally maps to anonymized act-XXXX or raw string)
+  activityId?: string; // Schema: activityId
+  type: 'Running' | 'Swimming' | 'Gym' | 'Walking' | 'Cardio' | 'Strength' | 'Cycling' | 'Indoor_cardio' | 'Strength_training' | 'Meditation' | 'Lap_swimming';
+  activityType?: string; // Schema: activityType
   title: string;
-  date: string;
-  duration: string; // "36:16"
+  activityName?: string; // Schema: activityName
+  date: string; // YYYY-MM-DD
+  Date?: string; // Schema: Date (capitalized)
+  timestamp?: number | string; // Schema: timestamp
+  duration: string; // Format: "HH:MM:SS" or "MM:SS"
   durationMinutes: number;
   distance?: number; // km
   avgHr: number;
   maxHr: number;
-  minHr: number;
+  minHr?: number;
   kcal: number;
-  activeKcal: number;
-  restingKcal: number;
-  relativeEffort: number;
-  pace?: string; // "6:59 /km"
+  totalKilocalories?: number; // Schema: totalKilocalories
+  activeKcal?: number;
+  restingKcal?: number;
+  relativeEffort?: number;
+  aerobicTrainingEffect?: number; // Schema: aerobicTrainingEffect
+  anerobicTrainingEffect?: number; // Schema: anerobicTrainingEffect
+  vO2MaxValue?: number | null; // Schema: vO2MaxValue
+  pace?: string;
   avgCadence?: number;
   maxCadence?: number;
   avgPower?: number;
   maxPower?: number;
   elevationGain?: number;
-  timeSeries: ActivityTimeSeries[];
+  timeSeries?: ActivityTimeSeries[];
 }
 
 export interface WellnessData {
-  day: string;
-  date: string;
+  // New Schema Alignment
+  date: string; // YYYY-MM-DD
+  dayOfWeek: string; // e.g. "Mon"
+  totalSteps: number;
+  dailyStepGoal: number;
+  restingHeartRate: number;
+  maxHeartRate: number;
+  minHeartRate: number;
+  maxAvgHeartRate: number;
+  minAvgHeartRate: number;
+  totalKilocalories: number;
+  userIntensityMinutesGoal: number;
+  moderateIntensityMinutes: number;
+  vigorousIntensityMinutes: number;
+  overallScore: number | null;
+  durationScore: number | null;
+  remScore: number | null;
+  remDurationMinutes: number;
+  deepDurationMinutes: number;
+  lightDurationMinutes: number;
+  hrv: number | null;
+  alcoholConsumed: boolean;
+  caffeineConsumed: boolean;
+  exerciseLogged: boolean;
+
+  // Compatibility fields for current React UI components
+  day?: string;
   fullDate?: string;
-  steps: number;
-  stepGoal: number;
-  rhr: number;
-  maxHr: number;
-  minHr: number;
+  steps?: number;
+  stepGoal?: number;
+  rhr?: number;
   avgHr?: number;
-  hrv?: number;
-  sleepScore?: number;
+  sleepScore?: number | null;
   sleepStatus?: 'Poor' | 'Fair' | 'Good' | 'Excellent';
-  sleepDuration?: number; // in hours
-  remDuration?: number; // in hours
+  sleepDuration?: number; // hours
+  remDuration?: number; // hours
   caffeineCups?: number;
   hasAlcohol?: boolean;
-  caloriesBurned: number;
-  intensityMinutes: number;
-  intensityGoal: number;
+  caloriesBurned?: number;
+  intensityMinutes?: number;
+  intensityGoal?: number;
   respirationHigh?: number;
   respirationLow?: number;
   respirationAvg?: number;
-  distance?: number; // in km
+  distance?: number; // km
   activityType?: 'Running' | 'Swimming' | 'Gym' | 'Cycling' | 'Walking' | 'Cardio';
   bedtimeHour?: number;
   wakeTimeHour?: number;
@@ -71,6 +102,7 @@ export interface ActivityStacked {
   Swimming: number;
   Walking: number;
   Cardio: number;
+  Strength?: number;
 }
 
 export interface HistoricalWeek {
@@ -94,12 +126,13 @@ export interface MetricDefinition {
 }
 
 export interface InfographicConfig {
+  id: number;
   title: string;
   chartType: 'Line' | 'Bar' | 'Area' | 'Donut' | 'Pie';
   xAxis: '7D' | '30D' | '3M' | '6M';
   primaryMetric: string;
   secondaryMetric: string;
-  overlayMode: 'Line' | 'Bar' | 'Scatter';
+  overlayMode: 'Line' | 'Bar' | 'Scatter' | 'None';
   category: 'Activity Mix' | 'Sleep Stages' | 'Intensity Distribution';
   pinToHome: boolean;
 }
