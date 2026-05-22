@@ -2,15 +2,15 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 // --- Paths ---
-const BASE_DATA_DIR = '/Users/samar/Desktop/JS_Learning/Antigravity01/Garmin_project/JSON Data Available/DI_CONNECT';
+const BASE_DATA_DIR = '/Users/samar/Desktop/JS_Learning/Antigravity01/Garmin_project/Garmin Data 1/DI_CONNECT';
 const DB_FILE = path.join(process.cwd(), 'data/garmin_db.json');
 const OUTPUT_FILE = path.join(process.cwd(), 'src/mockData.ts');
 
 // --- Helper Functions ---
-const findLatestFile = (dir: string, suffix: string) => {
+const findLatestFile = (dir: string, searchStr: string) => {
   try {
     const files = fs.readdirSync(dir);
-    const matched = files.filter(f => f.endsWith(suffix)).sort().reverse();
+    const matched = files.filter(f => f.includes(searchStr)).sort().reverse();
     return matched.length > 0 ? path.join(dir, matched[0]) : null;
   } catch (e) {
     console.warn(`Directory not found: ${dir}`);
@@ -53,12 +53,14 @@ async function main() {
   // 0. Locate Latest Files
   const sleepFile = findLatestFile(path.join(BASE_DATA_DIR, 'DI-Connect-Wellness'), '_sleepData.json');
   const healthFile = findLatestFile(path.join(BASE_DATA_DIR, 'DI-Connect-Wellness'), '_healthStatusData.json');
-  const udsFile = findLatestFile(path.join(BASE_DATA_DIR, 'DI-Connect-Aggregator'), 'UDSFile_2026-01-17_2026-04-27.json'); // Keep this specific for now or find latest
+  const udsFile = findLatestFile(path.join(BASE_DATA_DIR, 'DI-Connect-Aggregator'), 'UDSFile_'); 
   const activitiesFile = findLatestFile(path.join(BASE_DATA_DIR, 'DI-Connect-Fitness'), '_summarizedActivities.json');
   const lifestyleFile = path.join(BASE_DATA_DIR, 'DI-Connect-Wellness/143334345_LifestyleLogging.json');
+  const racePredictionsFile = findLatestFile(path.join(BASE_DATA_DIR, 'DI-Connect-Metrics'), 'RunRacePredictions_');
 
   console.log(`📂 Using Sleep: ${path.basename(sleepFile || 'Not Found')}`);
   console.log(`📂 Using Activities: ${path.basename(activitiesFile || 'Not Found')}`);
+  console.log(`📂 Using Race Pred: ${path.basename(racePredictionsFile || 'Not Found')}`);
 
   // 1. Load Data
   const sleepRaw = readJson(sleepFile);
@@ -66,12 +68,22 @@ async function main() {
   const udsRaw = readJson(udsFile);
   const activitiesRaw = readJson(activitiesFile)[0]?.summarizedActivitiesExport || [];
   const lifestyleRaw = readJson(lifestyleFile)[0]?.dailyLogList || [];
+  const racePredictionsRaw = readJson(racePredictionsFile) || [];
 
   // 2. Load Existing DB (Source of Truth)
-  let db: { wellness: Record<string, any>, activities: Record<string, any> } = { wellness: {}, activities: {} };
+  let db: { wellness: Record<string, any>, activities: Record<string, any>, racePredictions: any[] } = { wellness: {}, activities: {}, racePredictions: [] };
   if (fs.existsSync(DB_FILE)) {
-    db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    const loaded = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    db = { wellness: loaded.wellness || {}, activities: loaded.activities || {}, racePredictions: [] };
   }
+  
+  db.racePredictions = racePredictionsRaw.map((rp: any) => ({
+    date: rp.calendarDate,
+    raceTime5K: rp.raceTime5K,
+    raceTime10K: rp.raceTime10K,
+    raceTimeHalf: rp.raceTimeHalf,
+    raceTimeMarathon: rp.raceTimeMarathon
+  })).sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
   // Prep lookup sets/maps
   const activityDates = new Set<string>();
@@ -135,6 +147,9 @@ async function main() {
       alcoholConsumed: lifestyle.alcohol,
       caffeineConsumed: lifestyle.caffeine,
       exerciseLogged,
+      sleepStartTimestampGMT: null,
+      sleepEndTimestampGMT: null,
+      sleepDuration: null,
 
       // Compatibility
       day: dayOfWeek,
@@ -172,6 +187,15 @@ async function main() {
     const lightDurationMinutes = Math.round((day.lightSleepSeconds || 0) / 60);
     const totalSleepSeconds = (day.deepSleepSeconds || 0) + (day.lightSleepSeconds || 0) + (day.remSleepSeconds || 0);
 
+    const sleepStartTimestampGMT = day.sleepStartTimestampGMT || null;
+    const sleepEndTimestampGMT = day.sleepEndTimestampGMT || null;
+    let sleepDuration = null;
+    if (sleepStartTimestampGMT && sleepEndTimestampGMT) {
+      const start = new Date(sleepStartTimestampGMT).getTime();
+      const end = new Date(sleepEndTimestampGMT).getTime();
+      sleepDuration = (end - start) / 3600000;
+    }
+
     if (db.wellness[date]) {
       db.wellness[date] = {
         ...db.wellness[date],
@@ -181,6 +205,9 @@ async function main() {
         remDurationMinutes,
         deepDurationMinutes,
         lightDurationMinutes,
+        sleepStartTimestampGMT,
+        sleepEndTimestampGMT,
+        sleepDuration,
 
         // Compatibility
         sleepScore: overallScore,
@@ -234,6 +261,22 @@ async function main() {
       ? `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
       : `${m}:${s.toString().padStart(2, '0')}`;
 
+    let cumulativeDistance = 0;
+    const timeSeries = (act.splits || []).map((split: any) => {
+      const getMeasurement = (field: string) => split.measurements?.find((m: any) => m.fieldEnum === field)?.value || 0;
+      const splitDist = getMeasurement('SUM_DISTANCE') / 100000;
+      cumulativeDistance += splitDist;
+      return {
+        distance: Number(cumulativeDistance.toFixed(3)),
+        hr: getMeasurement('WEIGHTED_MEAN_HEARTRATE'),
+        maxHr: getMeasurement('MAX_HEARTRATE'),
+        cadence: getMeasurement('WEIGHTED_MEAN_RUNCADENCE') || getMeasurement('WEIGHTED_MEAN_DOUBLE_CADENCE'),
+        maxCadence: getMeasurement('MAX_RUNCADENCE') || getMeasurement('MAX_DOUBLE_CADENCE'),
+        speed: getMeasurement('WEIGHTED_MEAN_SPEED') * 36, // cm/ms to km/h
+        maxSpeed: getMeasurement('MAX_SPEED') * 36
+      };
+    }).filter((s: any) => s.distance > 0 || s.hr > 0);
+
     db.activities[id] = {
       // New Schema Alignment
       activityId: id,
@@ -245,10 +288,19 @@ async function main() {
       distance: distanceKm,
       avgHr: act.avgHr || 0,
       maxHr: act.maxHr || 0,
+      minHr: act.minHr || 0,
       totalKilocalories: Math.round(kcal),
       aerobicTrainingEffect: act.aerobicTrainingEffect || 0,
       anerobicTrainingEffect: act.anaerobicTrainingEffect || 0,
       vO2MaxValue: act.vO2MaxValue || null,
+      
+      hrTimeInZone_0: Math.round((act.hrTimeInZone_0 || 0) / 60000),
+      hrTimeInZone_1: Math.round((act.hrTimeInZone_1 || 0) / 60000),
+      hrTimeInZone_2: Math.round((act.hrTimeInZone_2 || 0) / 60000),
+      hrTimeInZone_3: Math.round((act.hrTimeInZone_3 || 0) / 60000),
+      hrTimeInZone_4: Math.round((act.hrTimeInZone_4 || 0) / 60000),
+      hrTimeInZone_5: Math.round((act.hrTimeInZone_5 || 0) / 60000),
+      hrTimeInZone_6: Math.round((act.hrTimeInZone_6 || 0) / 60000),
 
       // Compatibility
       id: `act-${id.slice(-4)}`,
@@ -264,7 +316,7 @@ async function main() {
       avgCadence: act.avgDoubleCadence || 0,
       maxCadence: act.maxDoubleCadence || 0,
       avgPower: act.avgPower || 0,
-      timeSeries: []
+      timeSeries
     };
   });
 
@@ -297,6 +349,8 @@ import { WellnessData, ActivityLog } from '../shared/types';
 export const mockWellnessData: WellnessData[] = ${JSON.stringify(sortedWellness, null, 2)};
 
 export const mockActivityLogs: ActivityLog[] = ${JSON.stringify(sortedActivities, null, 2)};
+
+export const mockRacePredictions = ${JSON.stringify(db.racePredictions, null, 2)};
 
 // Derived Data for Charts
 export const mockActivityStacked = mockWellnessData.slice(-7).map(d => ({

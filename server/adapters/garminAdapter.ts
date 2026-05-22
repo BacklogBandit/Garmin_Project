@@ -13,6 +13,15 @@ export function adaptGarminToWellness(
   const dayOfWeek = new Date(uds.calendarDate).toLocaleDateString('en-US', { weekday: 'short' });
   const totalSleepSeconds = sleep ? (sleep.deepSleepSeconds + sleep.lightSleepSeconds + sleep.remSleepSeconds) : 0;
   
+  const sleepStartTimestampGMT = sleep?.sleepStartTimestampGMT || null;
+  const sleepEndTimestampGMT = sleep?.sleepEndTimestampGMT || null;
+  let sleepDuration = null;
+  if (sleepStartTimestampGMT && sleepEndTimestampGMT) {
+    const start = new Date(sleepStartTimestampGMT).getTime();
+    const end = new Date(sleepEndTimestampGMT).getTime();
+    sleepDuration = (end - start) / 3600000;
+  }
+  
   return {
     // New Schema Alignment
     date: uds.calendarDate,
@@ -38,6 +47,9 @@ export function adaptGarminToWellness(
     alcoholConsumed,
     caffeineConsumed,
     exerciseLogged,
+    sleepStartTimestampGMT,
+    sleepEndTimestampGMT,
+    sleepDuration,
 
     // Compatibility fields for current React UI components
     day: dayOfWeek,

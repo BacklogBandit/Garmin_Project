@@ -44,70 +44,6 @@ export const SectionHeader = ({
       </div>
       {extraControls && <div className="mt-2">{extraControls}</div>}
     </div>
-    <div className="flex gap-2 items-center flex-shrink-0 ml-4">
-      {onPin && (
-        <button 
-          onClick={(e) => {
-            e.stopPropagation();
-            onPin(e);
-          }}
-          className={`p-2.5 rounded-xl border transition-all cursor-pointer ${pinned ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30' : (dark ? 'bg-white/10 border-white/20 text-white/40 hover:text-white hover:bg-white/20' : 'bg-white border-slate-200 text-slate-400 hover:text-blue-600 hover:bg-white shadow-sm hover:border-blue-200')}`}
-          title={pinned ? "Unpin from Home" : "Pin to Home"}
-        >
-          <Pin size={16} fill={pinned ? 'currentColor' : 'none'} strokeWidth={2.5} />
-        </button>
-      )}
-      
-      {(onEdit || onDelete || onMenuToggle) && (
-        <div className="relative">
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (onMenuToggle) onMenuToggle(e);
-            }}
-            className={`p-2.5 rounded-xl border transition-all cursor-pointer shadow-sm ${isMenuOpen ? (dark ? 'bg-white border-white text-slate-900' : 'bg-slate-900 border-slate-900 text-white') : (dark ? 'bg-white/10 border-white/20 text-white/40 hover:text-white hover:bg-white/20' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-900 hover:bg-white hover:border-slate-400')}`}
-          >
-            <MoreVertical size={16} strokeWidth={2.5} />
-          </button>
-          
-          {isMenuOpen && (
-            <div 
-              className="absolute right-0 mt-3 w-52 bg-white border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-2xl overflow-hidden py-2 z-[100] animate-in fade-in zoom-in duration-200"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {onEdit && (
-                <button 
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onEdit();
-                  }}
-                  className="w-full text-left px-5 py-3.5 text-[10px] font-black uppercase text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors group"
-                >
-                  <div className="p-1.5 bg-slate-100 rounded-lg text-slate-400 group-hover:text-blue-500 transition-colors">
-                    <Pencil size={14} />
-                  </div>
-                  Edit Configuration
-                </button>
-              )}
-              {onDelete && (
-                <button 
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onDelete();
-                  }}
-                  className="w-full text-left px-5 py-3.5 text-[10px] font-black uppercase text-rose-600 hover:bg-rose-50 flex items-center gap-3 transition-colors group border-t border-slate-50"
-                >
-                  <div className="p-1.5 bg-rose-50 rounded-lg text-rose-400 group-hover:text-rose-600 transition-colors">
-                    <Trash2 size={14} />
-                  </div>
-                  Delete Permanently
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
   </div>
 );
 
@@ -185,4 +121,61 @@ export const CustomChartTooltip = ({ active, payload, label }: any) => {
     );
   }
   return null;
+};
+
+export const CustomVerticalXAxisTick = (props: any) => {
+  const { x, y, payload } = props;
+  const value = payload.value;
+
+  // Handle HomeDashboard week format with month in brackets (e.g. "W14 (Apr)")
+  if (typeof value === 'string' && value.includes('(')) {
+    const parts = value.split(' (');
+    const mainText = parts[0];
+    const subText = '(' + parts[1]; 
+    return (
+      <g transform={`translate(${x},${y})`}>
+        <text x={-5} y={5} textAnchor="end" transform="rotate(-90)" fontSize={9} fontWeight={900} fill="#64748b">
+          {mainText}
+          <tspan fill="#1e3a8a"> {subText}</tspan>
+        </text>
+      </g>
+    );
+  }
+
+  // Handle SleepDashboard 3M raw date strings (YYYY-MM-DD)
+  if (typeof value === 'string' && value.match(/^\d{4}-\d{2}-\d{2}$/)) {
+    const parts = value.split('-');
+    const day = parseInt(parts[2], 10);
+    
+    // Only show text for 1st and 15th of the month, otherwise just a dash
+    if (day === 1 || day === 15) {
+      // Create date safely without timezone shift for formatting month
+      const dateObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+      const formattedDate = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return (
+        <g transform={`translate(${x},${y})`}>
+          <text x={-5} y={5} textAnchor="end" transform="rotate(-90)" fontSize={9} fontWeight={900} fill="#64748b">
+            {formattedDate}
+          </text>
+        </g>
+      );
+    } else {
+      return (
+        <g transform={`translate(${x},${y})`}>
+          <text x={-5} y={5} textAnchor="end" transform="rotate(-90)" fontSize={9} fontWeight={900} fill="#cbd5e1">
+            -
+          </text>
+        </g>
+      );
+    }
+  }
+
+  // Fallback for standard values (e.g. 30D view dates)
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <text x={-5} y={5} textAnchor="end" transform="rotate(-90)" fontSize={9} fontWeight={900} fill="#64748b">
+        {value}
+      </text>
+    </g>
+  );
 };

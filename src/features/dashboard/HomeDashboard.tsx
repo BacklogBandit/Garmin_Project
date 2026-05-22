@@ -10,7 +10,7 @@ import { motion } from 'framer-motion';
 import { WellnessData, ActivityLog } from '../../../shared/types';
 import { COLORS } from '../../constants';
 import { 
-  SectionHeader, Card, CustomChartTooltip 
+  SectionHeader, Card, CustomChartTooltip, CustomVerticalXAxisTick
 } from '../../components/UIComponents';
 import { mockWellnessData as allWellnessData, mockActivityLogs as allActivityLogs } from '../../mockData';
 
@@ -124,8 +124,23 @@ export default function HomeDashboard({
         const hasAlcohol = slice.some(d => d.alcoholConsumed === true);
         const weekNum = Math.floor(i / 7) + 1;
         
+        const firstDate = new Date(slice[0].date);
+        
+        let displayX = `W${weekNum}`;
+        if (days === 90) {
+          // Explicit date labels for 3M view
+          displayX = firstDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        } else {
+          const lastDate = new Date(slice[slice.length - 1].date);
+          const crossesMonth = firstDate.getMonth() !== lastDate.getMonth();
+          if (crossesMonth) {
+            const monthStr = lastDate.toLocaleDateString('en-US', { month: 'short' });
+            displayX += ` (${monthStr})`;
+          }
+        }
+        
         weeks.push({
-          displayX: `W${weekNum}`,
+          displayX,
           overallScore: avgScore,
           sleepDuration: avgDuration,
           alcoholConsumed: hasAlcohol,
@@ -237,7 +252,7 @@ export default function HomeDashboard({
       <div className="grid grid-cols-12 gap-8">
         {/* KPI Card 1: Total Steps */}
         {!isHidden('home-steps') && (
-          <Card className={`col-span-12 lg:col-span-6 bg-gradient-to-br from-sky-50 to-blue-50 border-none shadow-xl p-10 rounded-[40px] transition-all ${!isPinned('home-steps') ? 'opacity-50 grayscale scale-[0.98]' : ''}`}>
+          <Card className="col-span-12 lg:col-span-6 bg-gradient-to-br from-sky-50 to-blue-50 border-none shadow-xl p-10 rounded-[40px] transition-all">
             <div className="flex justify-between items-start mb-8">
               <SectionHeader 
                 title="Total Steps" 
@@ -271,7 +286,7 @@ export default function HomeDashboard({
 
         {/* KPI Card 3: Intensity Minutes Ring */}
         {!isHidden('home-intensity') && (
-          <Card className={`col-span-12 lg:col-span-6 bg-slate-50 border-none shadow-xl p-10 rounded-[40px] transition-all ${!isPinned('home-intensity') ? 'opacity-50 grayscale scale-[0.98]' : ''}`}>
+          <Card className="col-span-12 lg:col-span-6 bg-slate-50 border-none shadow-xl p-10 rounded-[40px] transition-all">
             <div className="flex justify-between items-start mb-8">
               <SectionHeader 
                 title="Intensity Minutes" 
@@ -317,7 +332,7 @@ export default function HomeDashboard({
 
       {/* ROW 2: Cardiac Efficiency */}
       {!isHidden('home-cardiac') && (
-        <Card className={`bg-white border-slate-100 shadow-xl p-10 rounded-[40px] transition-all ${!isPinned('home-cardiac') ? 'opacity-50 grayscale scale-[0.98]' : ''}`}>
+        <Card className="bg-white border-slate-100 shadow-xl p-10 rounded-[40px] transition-all">
           <SectionHeader 
             title={`Cardiac Efficiency (${days}D)`}
             tooltip="Averages and comparison of all 5 heart rate metrics over selected timeframe."
@@ -347,7 +362,7 @@ export default function HomeDashboard({
       <div className="grid grid-cols-12 gap-8">
         {/* Graph 1: Sleep Performance */}
         {!isHidden('home-sleep') && (
-          <Card className={`col-span-12 lg:col-span-6 bg-white border-slate-100 shadow-xl p-10 rounded-[40px] transition-all ${!isPinned('home-sleep') ? 'opacity-50 grayscale scale-[0.98]' : ''}`}>
+          <Card className="col-span-12 bg-white border-slate-100 shadow-xl p-10 rounded-[40px] transition-all">
             <SectionHeader 
               title={`Sleep Performance (${days}D)`}
               tooltip="Sleep scores (bars, Y1) vs. Sleep duration (line, Y2) overlaying alcohol markers."
@@ -358,19 +373,21 @@ export default function HomeDashboard({
             
             <div className="h-[300px] mt-8">
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={sleepChartData} margin={{ top: 20, right: -5, left: -20, bottom: 0 }}>
+                <ComposedChart data={sleepChartData} margin={{ top: 20, right: 0, left: 10, bottom: days > 7 ? 40 : 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                   <XAxis 
                     dataKey="displayX" 
                     stroke="#64748b" 
                     axisLine={false} 
                     tickLine={false} 
-                    tick={{ fontSize: 9, fontWeight: 900 }} 
+                    tick={days > 7 ? <CustomVerticalXAxisTick /> : { fontSize: 9, fontWeight: 900 }} 
                   />
                   <YAxis 
                     yAxisId="y1" 
+                    orientation="left"
                     domain={[0, 100]} 
                     stroke="#64748b" 
+                    width={30}
                     axisLine={false} 
                     tickLine={false} 
                     tick={{ fontSize: 9, fontWeight: 900 }}
@@ -424,7 +441,7 @@ export default function HomeDashboard({
 
         {/* Graph 2: Activity Dynamics & Summation Table */}
         {!isHidden('home-activity') && (
-          <Card className={`col-span-12 lg:col-span-6 bg-white border-slate-100 shadow-xl p-10 rounded-[40px] transition-all ${!isPinned('home-activity') ? 'opacity-50 grayscale scale-[0.98]' : ''}`}>
+          <Card className="col-span-12 bg-white border-slate-100 shadow-xl p-10 rounded-[40px] transition-all">
             <SectionHeader 
               title={`Activity Dynamics (${days}D)`}
               tooltip="Stacked bar graph showing minutes spent per activity type alongside aggregate table."
@@ -437,14 +454,14 @@ export default function HomeDashboard({
               {/* Stacked Chart (Col 1-8) */}
               <div className="col-span-12 md:col-span-8 h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={activityChartData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
+                  <BarChart data={activityChartData} margin={{ top: 10, right: 0, left: -20, bottom: days > 7 ? 40 : 0 }}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                     <XAxis 
                       dataKey="displayX" 
                       stroke="#64748b" 
                       axisLine={false} 
                       tickLine={false} 
-                      tick={{ fontSize: 9, fontWeight: 900 }} 
+                      tick={days > 7 ? <CustomVerticalXAxisTick /> : { fontSize: 9, fontWeight: 900 }} 
                     />
                     <YAxis 
                       stroke="#64748b" 
@@ -471,7 +488,7 @@ export default function HomeDashboard({
 
               {/* Adjacent Totals Table (Col 9-12) */}
               <div className="col-span-12 md:col-span-4 flex flex-col justify-between">
-                <div className="border border-slate-100 rounded-3xl overflow-hidden bg-slate-50/50 p-4">
+                <div className="border border-slate-100 rounded-3xl overflow-x-auto bg-slate-50/50 p-4 scrollbar-none">
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-4 px-2">Duration Summary</p>
                   {activityTotals.length === 0 ? (
                     <div className="text-center py-12">

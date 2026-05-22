@@ -1,12 +1,18 @@
 export type Segment = 'Home' | 'Sleep' | 'Activity' | 'Calendar' | 'Infographic';
 
 export interface ActivityTimeSeries {
-  time: string;
-  heartRate: number;
+  time?: string;
+  distance?: number;
+  heartRate?: number;
+  hr?: number;
+  maxHr?: number;
   pace?: number;
   power?: number;
   cadence?: number;
+  maxCadence?: number;
   calories?: number;
+  speed?: number;
+  maxSpeed?: number;
 }
 
 export interface ActivityLog {
@@ -40,6 +46,13 @@ export interface ActivityLog {
   maxPower?: number;
   elevationGain?: number;
   timeSeries?: ActivityTimeSeries[];
+  hrTimeInZone_0?: number;
+  hrTimeInZone_1?: number;
+  hrTimeInZone_2?: number;
+  hrTimeInZone_3?: number;
+  hrTimeInZone_4?: number;
+  hrTimeInZone_5?: number;
+  hrTimeInZone_6?: number;
 }
 
 export interface WellnessData {
@@ -67,6 +80,9 @@ export interface WellnessData {
   alcoholConsumed: boolean;
   caffeineConsumed: boolean;
   exerciseLogged: boolean;
+  sleepStartTimestampGMT: string | null;
+  sleepEndTimestampGMT: string | null;
+  sleepDuration: number | null;
 
   // Compatibility fields for current React UI components
   day?: string;
@@ -75,6 +91,8 @@ export interface WellnessData {
   stepGoal?: number;
   rhr?: number;
   avgHr?: number;
+  maxHr?: number;
+  minHr?: number;
   sleepScore?: number | null;
   sleepStatus?: 'Poor' | 'Fair' | 'Good' | 'Excellent';
   sleepDuration?: number; // hours

@@ -192,13 +192,15 @@ function processWellness() {
       maxAvgHeartRate, minAvgHeartRate, totalKilocalories, userIntensityMinutesGoal,
       moderateIntensityMinutes, vigorousIntensityMinutes, overallScore, durationScore, remScore,
       remDurationMinutes, deepDurationMinutes, lightDurationMinutes, hrv,
-      alcoholConsumed, caffeineConsumed, exerciseLogged
+      alcoholConsumed, caffeineConsumed, exerciseLogged,
+      sleepStartTimestampGMT, sleepEndTimestampGMT, sleepDuration
     ) VALUES (
       @date, @dayOfWeek, @totalSteps, @dailyStepGoal, @restingHeartRate, @maxHeartRate, @minHeartRate,
       @maxAvgHeartRate, @minAvgHeartRate, @totalKilocalories, @userIntensityMinutesGoal,
       @moderateIntensityMinutes, @vigorousIntensityMinutes, @overallScore, @durationScore, @remScore,
       @remDurationMinutes, @deepDurationMinutes, @lightDurationMinutes, @hrv,
-      @alcoholConsumed, @caffeineConsumed, @exerciseLogged
+      @alcoholConsumed, @caffeineConsumed, @exerciseLogged,
+      @sleepStartTimestampGMT, @sleepEndTimestampGMT, @sleepDuration
     )
   `);
 

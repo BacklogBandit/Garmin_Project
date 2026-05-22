@@ -173,6 +173,23 @@ export default function App() {
     return mockWellnessData.slice(-days);
   }, [timeFilter]);
 
+  const currentDateRange = useMemo(() => {
+    if (filteredWellnessData.length === 0) return '';
+    const formatDateWithOrdinal = (dateStr: string) => {
+      if (!dateStr) return '';
+      const date = new Date(dateStr);
+      const day = date.getDate();
+      const month = date.toLocaleDateString('en-US', { month: 'short' });
+      const year = date.getFullYear();
+      let ordinal = 'th';
+      if (day % 10 === 1 && day !== 11) ordinal = 'st';
+      else if (day % 10 === 2 && day !== 12) ordinal = 'nd';
+      else if (day % 10 === 3 && day !== 13) ordinal = 'rd';
+      return `${day}${ordinal} ${month} ${year}`;
+    };
+    return `${formatDateWithOrdinal(filteredWellnessData[0].date)} - ${formatDateWithOrdinal(filteredWellnessData[filteredWellnessData.length - 1].date)}`;
+  }, [filteredWellnessData]);
+
   const filteredActivityLogs = useMemo(() => {
     const days = timeFilter === '7D' ? 7 : timeFilter === '30D' ? 30 : 90;
     // Map activities to the same window as wellness data
@@ -260,7 +277,6 @@ export default function App() {
     { id: 'Home', icon: Home },
     { id: 'Sleep', icon: Moon },
     { id: 'Activity', icon: Activity },
-    { id: 'Calendar', icon: Calendar },
   ];
 
   // --- CONTENT RENDERERS ---
@@ -354,7 +370,10 @@ export default function App() {
           {navItems.map(item => (
             <button
               key={item.id}
-              onClick={() => setActiveSegment(item.id as Segment)}
+              onClick={() => {
+                setActiveSegment(item.id as Segment);
+                if (item.id === 'Activity') setSelectedActivityId(null);
+              }}
               className={`w-full flex items-center gap-3 px-5 py-4 rounded-[20px] transition-all group ${
                 activeSegment === item.id 
                 ? 'bg-blue-600 text-white shadow-2xl shadow-blue-500/30 font-black' 
@@ -380,6 +399,9 @@ export default function App() {
             </div>
           </div>
           <div className="flex items-center gap-6">
+            <div className="bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-100 flex items-center">
+              <span className="text-[11px] font-extrabold text-slate-500 tracking-wide uppercase">{currentDateRange}</span>
+            </div>
             <div className="flex bg-slate-100 p-1.5 rounded-2xl">
               {['7D', '30D', '3M'].map(f => (
                 <button key={f} onClick={() => setTimeFilter(f)} className={`px-6 py-2.5 text-[10px] font-black rounded-xl transition-all ${timeFilter === f ? 'bg-white text-blue-600 shadow-md transform scale-105' : 'text-slate-400 hover:text-slate-600'}`}>
@@ -387,10 +409,6 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <button onClick={handleCreateInfographic} className="flex items-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-2xl font-black text-xs shadow-2xl shadow-blue-600/20 hover:bg-blue-700 active:scale-95 transition-all">
-              <Zap size={18} className="text-yellow-400" fill="currentColor" />
-              Create infographic
-            </button>
           </div>
         </header>
 
@@ -410,26 +428,16 @@ export default function App() {
                 {activeSegment === 'Sleep' && (
                   <SleepDashboard 
                     pinnedItems={pinnedItems} hiddenItems={hiddenItems} activeMenuId={activeMenuId} setActiveMenuId={setActiveMenuId} togglePin={togglePin}
-                    handleEditSystemItem={handleEditSystemItem} handleHideItem={handleHideItem} showHabits={showHabits} setShowHabits={setShowHabits}
-                    showRHR={showRHR} setShowRHR={setShowRHR} showHRV={showHRV} setShowHRV={setShowHRV} mockWellnessData={filteredWellnessData}
-                    comparisonType={comparisonType} setComparisonType={setComparisonType} basePeriod={basePeriod} setBasePeriod={setBasePeriod}
-                    currPeriod={currPeriod} setCurrPeriod={setCurrPeriod} baseYear={baseYear} setBaseYear={setBaseYear} currYear={currYear} setCurrYear={setCurrYear}
-                    activeSelectionList={activeSelectionList} years={years} mockSleepComparison={mockSleepComparison} comparisonBaseline={comparisonBaseline}
-                    comparisonCurrent={comparisonCurrent} monthlyStats={filteredMonthlyStats} sleepConsistencyData={sleepConsistencyData} avgConsistency={avgConsistency} renderSavedCharts={renderSavedCharts}
+                    handleEditSystemItem={handleEditSystemItem}
+                    mockWellnessData={filteredWellnessData} renderSavedCharts={renderSavedCharts}
                   />
                 )}
                 {activeSegment === 'Activity' && (
                   <ActivityDashboard 
-                    mockActivityLogs={filteredActivityLogs} selectedActivityId={selectedActivityId} setSelectedActivityId={setSelectedActivityId} renderSavedCharts={renderSavedCharts}
+                    mockActivityLogs={filteredActivityLogs} selectedActivityId={selectedActivityId} setSelectedActivityId={setSelectedActivityId} renderSavedCharts={renderSavedCharts} days={timeFilter === '7D' ? 7 : timeFilter === '30D' ? 30 : 90}
                   />
                 )}
-                {activeSegment === 'Calendar' && (
-                  <WellnessCalendar 
-                    mockWellnessData={filteredWellnessData} selectedDay={selectedDay} setSelectedDay={setSelectedDay} monthlyStats={filteredMonthlyStats}
-                    togglePin={togglePin} pinnedItems={pinnedItems} handleEditSystemItem={handleEditSystemItem} handleHideItem={handleHideItem}
-                    activeMenuId={activeMenuId} setActiveMenuId={setActiveMenuId} activityCounts={filteredActivityCounts} renderDayDetails={renderDayDetails} renderSavedCharts={renderSavedCharts}
-                  />
-                )}
+
                 {activeSegment === 'Infographic' && (
                   <InfographicCreator 
                     infographicConfig={infographicConfig} setInfographicConfig={setInfographicConfig} setActiveSegment={setActiveSegment}

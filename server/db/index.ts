@@ -33,7 +33,10 @@ export function initDB() {
       hrv INTEGER,
       alcoholConsumed BOOLEAN,
       caffeineConsumed BOOLEAN,
-      exerciseLogged BOOLEAN
+      exerciseLogged BOOLEAN,
+      sleepStartTimestampGMT TEXT,
+      sleepEndTimestampGMT TEXT,
+      sleepDuration REAL
     );
 
     CREATE TABLE IF NOT EXISTS activities (

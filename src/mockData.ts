@@ -48,7 +48,9 @@ export const mockWellnessData: WellnessData[] = [
     "respirationLow": 0,
     "respirationAvg": 0,
     "bedtimeHour": 0,
-    "wakeTimeHour": 0
+    "wakeTimeHour": 0,
+    "sleepStartTimestampGMT": null,
+    "sleepEndTimestampGMT": null
   },
   {
     "date": "2026-02-23",
@@ -96,7 +98,9 @@ export const mockWellnessData: WellnessData[] = [
     "respirationLow": 0,
     "respirationAvg": 0,
     "bedtimeHour": 0,
-    "wakeTimeHour": 0
+    "wakeTimeHour": 0,
+    "sleepStartTimestampGMT": null,
+    "sleepEndTimestampGMT": null
   },
   {
     "date": "2026-02-24",
@@ -144,7 +148,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": true,
     "exerciseLogged": true,
     "day": "Tue",
-    "fullDate": "February 24, 2026"
+    "fullDate": "February 24, 2026",
+    "sleepStartTimestampGMT": "2026-02-23T19:39:31.0",
+    "sleepEndTimestampGMT": "2026-02-24T02:00:31.0"
   },
   {
     "date": "2026-02-25",
@@ -192,7 +198,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": true,
     "exerciseLogged": false,
     "day": "Wed",
-    "fullDate": "February 25, 2026"
+    "fullDate": "February 25, 2026",
+    "sleepStartTimestampGMT": "2026-02-24T22:40:59.0",
+    "sleepEndTimestampGMT": "2026-02-25T05:03:59.0"
   },
   {
     "date": "2026-02-26",
@@ -240,7 +248,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": true,
     "exerciseLogged": true,
     "day": "Thu",
-    "fullDate": "February 26, 2026"
+    "fullDate": "February 26, 2026",
+    "sleepStartTimestampGMT": "2026-02-25T20:16:48.0",
+    "sleepEndTimestampGMT": "2026-02-26T02:54:20.0"
   },
   {
     "date": "2026-02-27",
@@ -288,7 +298,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": true,
     "exerciseLogged": true,
     "day": "Fri",
-    "fullDate": "February 27, 2026"
+    "fullDate": "February 27, 2026",
+    "sleepStartTimestampGMT": "2026-02-26T19:54:07.0",
+    "sleepEndTimestampGMT": "2026-02-27T01:13:56.0"
   },
   {
     "date": "2026-02-28",
@@ -336,7 +348,9 @@ export const mockWellnessData: WellnessData[] = [
     "exerciseLogged": true,
     "day": "Sat",
     "fullDate": "February 28, 2026",
-    "caffeineCups": 0
+    "caffeineCups": 0,
+    "sleepStartTimestampGMT": "2026-02-27T22:03:34.0",
+    "sleepEndTimestampGMT": "2026-02-28T00:55:34.0"
   },
   {
     "date": "2026-03-01",
@@ -384,7 +398,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": true,
     "exerciseLogged": true,
     "day": "Sun",
-    "fullDate": "March 1, 2026"
+    "fullDate": "March 1, 2026",
+    "sleepStartTimestampGMT": "2026-02-28T20:27:49.0",
+    "sleepEndTimestampGMT": "2026-03-01T03:42:49.0"
   },
   {
     "date": "2026-03-02",
@@ -432,7 +448,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Mon",
     "fullDate": "March 2, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-01T20:40:37.0",
+    "sleepEndTimestampGMT": "2026-03-02T01:00:37.0"
   },
   {
     "date": "2026-03-03",
@@ -480,7 +498,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Tue",
     "fullDate": "March 3, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-02T16:42:24.0",
+    "sleepEndTimestampGMT": "2026-03-03T01:30:24.0"
   },
   {
     "date": "2026-03-04",
@@ -528,7 +548,9 @@ export const mockWellnessData: WellnessData[] = [
     "respirationLow": 0,
     "respirationAvg": 0,
     "bedtimeHour": 0,
-    "wakeTimeHour": 0
+    "wakeTimeHour": 0,
+    "sleepStartTimestampGMT": null,
+    "sleepEndTimestampGMT": null
   },
   {
     "date": "2026-03-05",
@@ -576,7 +598,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": false,
     "exerciseLogged": false,
     "day": "Thu",
-    "fullDate": "March 5, 2026"
+    "fullDate": "March 5, 2026",
+    "sleepStartTimestampGMT": "2026-03-04T17:14:34.0",
+    "sleepEndTimestampGMT": "2026-03-05T01:03:58.0"
   },
   {
     "date": "2026-03-06",
@@ -624,7 +648,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": false,
     "exerciseLogged": false,
     "day": "Fri",
-    "fullDate": "March 6, 2026"
+    "fullDate": "March 6, 2026",
+    "sleepStartTimestampGMT": "2026-03-05T21:43:58.0",
+    "sleepEndTimestampGMT": "2026-03-06T01:40:58.0"
   },
   {
     "date": "2026-03-07",
@@ -672,7 +698,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": false,
     "exerciseLogged": false,
     "day": "Sat",
-    "fullDate": "March 7, 2026"
+    "fullDate": "March 7, 2026",
+    "sleepStartTimestampGMT": "2026-03-07T02:44:25.0",
+    "sleepEndTimestampGMT": "2026-03-07T06:20:25.0"
   },
   {
     "date": "2026-03-08",
@@ -720,7 +748,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": false,
     "exerciseLogged": false,
     "day": "Sun",
-    "fullDate": "March 8, 2026"
+    "fullDate": "March 8, 2026",
+    "sleepStartTimestampGMT": "2026-03-07T22:47:30.0",
+    "sleepEndTimestampGMT": "2026-03-08T03:30:26.0"
   },
   {
     "date": "2026-03-09",
@@ -768,7 +798,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": false,
     "exerciseLogged": false,
     "day": "Mon",
-    "fullDate": "March 9, 2026"
+    "fullDate": "March 9, 2026",
+    "sleepStartTimestampGMT": "2026-03-08T20:54:18.0",
+    "sleepEndTimestampGMT": "2026-03-09T01:30:18.0"
   },
   {
     "date": "2026-03-10",
@@ -816,7 +848,9 @@ export const mockWellnessData: WellnessData[] = [
     "caffeineConsumed": false,
     "exerciseLogged": true,
     "day": "Tue",
-    "fullDate": "March 10, 2026"
+    "fullDate": "March 10, 2026",
+    "sleepStartTimestampGMT": "2026-03-09T22:08:23.0",
+    "sleepEndTimestampGMT": "2026-03-10T01:30:23.0"
   },
   {
     "date": "2026-03-11",
@@ -864,7 +898,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Wed",
     "fullDate": "March 11, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-10T20:43:25.0",
+    "sleepEndTimestampGMT": "2026-03-11T03:19:25.0"
   },
   {
     "date": "2026-03-12",
@@ -912,7 +948,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Thu",
     "fullDate": "March 12, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-11T19:02:24.0",
+    "sleepEndTimestampGMT": "2026-03-12T01:30:19.0"
   },
   {
     "date": "2026-03-13",
@@ -960,7 +998,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Fri",
     "fullDate": "March 13, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-12T18:25:40.0",
+    "sleepEndTimestampGMT": "2026-03-13T00:55:40.0"
   },
   {
     "date": "2026-03-14",
@@ -1008,7 +1048,9 @@ export const mockWellnessData: WellnessData[] = [
     "respirationLow": 0,
     "respirationAvg": 0,
     "bedtimeHour": 0,
-    "wakeTimeHour": 0
+    "wakeTimeHour": 0,
+    "sleepStartTimestampGMT": null,
+    "sleepEndTimestampGMT": null
   },
   {
     "date": "2026-03-15",
@@ -1056,7 +1098,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sun",
     "fullDate": "March 15, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-14T18:59:58.0",
+    "sleepEndTimestampGMT": "2026-03-15T01:12:58.0"
   },
   {
     "date": "2026-03-16",
@@ -1104,7 +1148,9 @@ export const mockWellnessData: WellnessData[] = [
     "respirationLow": 0,
     "respirationAvg": 0,
     "bedtimeHour": 0,
-    "wakeTimeHour": 0
+    "wakeTimeHour": 0,
+    "sleepStartTimestampGMT": null,
+    "sleepEndTimestampGMT": null
   },
   {
     "date": "2026-03-17",
@@ -1152,7 +1198,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Tue",
     "fullDate": "March 17, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-16T19:29:04.0",
+    "sleepEndTimestampGMT": "2026-03-17T01:48:49.0"
   },
   {
     "date": "2026-03-18",
@@ -1200,7 +1248,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Wed",
     "fullDate": "March 18, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-17T22:26:24.0",
+    "sleepEndTimestampGMT": "2026-03-18T02:05:10.0"
   },
   {
     "date": "2026-03-19",
@@ -1248,7 +1298,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Thu",
     "fullDate": "March 19, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-18T18:24:00.0",
+    "sleepEndTimestampGMT": "2026-03-19T01:40:00.0"
   },
   {
     "date": "2026-03-20",
@@ -1296,7 +1348,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Fri",
     "fullDate": "March 20, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-19T20:30:10.0",
+    "sleepEndTimestampGMT": "2026-03-20T01:47:10.0"
   },
   {
     "date": "2026-03-21",
@@ -1344,7 +1398,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sat",
     "fullDate": "March 21, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-20T19:02:51.0",
+    "sleepEndTimestampGMT": "2026-03-21T01:47:08.0"
   },
   {
     "date": "2026-03-22",
@@ -1392,7 +1448,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sun",
     "fullDate": "March 22, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-22T00:59:08.0",
+    "sleepEndTimestampGMT": "2026-03-22T04:36:08.0"
   },
   {
     "date": "2026-03-23",
@@ -1440,7 +1498,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Mon",
     "fullDate": "March 23, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-22T18:44:38.0",
+    "sleepEndTimestampGMT": "2026-03-23T02:05:16.0"
   },
   {
     "date": "2026-03-24",
@@ -1488,7 +1548,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Tue",
     "fullDate": "March 24, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-23T19:07:15.0",
+    "sleepEndTimestampGMT": "2026-03-23T23:43:15.0"
   },
   {
     "date": "2026-03-25",
@@ -1536,7 +1598,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Wed",
     "fullDate": "March 25, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-24T20:21:14.0",
+    "sleepEndTimestampGMT": "2026-03-25T01:24:14.0"
   },
   {
     "date": "2026-03-26",
@@ -1584,7 +1648,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Thu",
     "fullDate": "March 26, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-25T19:14:59.0",
+    "sleepEndTimestampGMT": "2026-03-26T02:05:59.0"
   },
   {
     "date": "2026-03-27",
@@ -1632,7 +1698,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Fri",
     "fullDate": "March 27, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-26T21:02:28.0",
+    "sleepEndTimestampGMT": "2026-03-27T01:43:16.0"
   },
   {
     "date": "2026-03-28",
@@ -1680,7 +1748,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sat",
     "fullDate": "March 28, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-27T23:28:16.0",
+    "sleepEndTimestampGMT": "2026-03-28T05:00:16.0"
   },
   {
     "date": "2026-03-29",
@@ -1728,7 +1798,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sun",
     "fullDate": "March 29, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-28T21:35:23.0",
+    "sleepEndTimestampGMT": "2026-03-29T03:36:57.0"
   },
   {
     "date": "2026-03-30",
@@ -1776,7 +1848,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Mon",
     "fullDate": "March 30, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-29T18:51:57.0",
+    "sleepEndTimestampGMT": "2026-03-30T02:03:57.0"
   },
   {
     "date": "2026-03-31",
@@ -1824,7 +1898,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Tue",
     "fullDate": "March 31, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-30T22:19:00.0",
+    "sleepEndTimestampGMT": "2026-03-31T01:50:00.0"
   },
   {
     "date": "2026-04-01",
@@ -1872,7 +1948,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Wed",
     "fullDate": "April 1, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-03-31T19:51:59.0",
+    "sleepEndTimestampGMT": "2026-04-01T03:16:59.0"
   },
   {
     "date": "2026-04-02",
@@ -1920,7 +1998,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Thu",
     "fullDate": "April 2, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-01T20:19:32.0",
+    "sleepEndTimestampGMT": "2026-04-02T01:55:32.0"
   },
   {
     "date": "2026-04-03",
@@ -1968,7 +2048,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Fri",
     "fullDate": "April 3, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-02T20:03:19.0",
+    "sleepEndTimestampGMT": "2026-04-03T02:05:19.0"
   },
   {
     "date": "2026-04-04",
@@ -2016,7 +2098,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sat",
     "fullDate": "April 4, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-04T00:34:54.0",
+    "sleepEndTimestampGMT": "2026-04-04T04:55:54.0"
   },
   {
     "date": "2026-04-05",
@@ -2064,7 +2148,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sun",
     "fullDate": "April 5, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-04T20:48:51.0",
+    "sleepEndTimestampGMT": "2026-04-05T02:05:12.0"
   },
   {
     "date": "2026-04-06",
@@ -2112,7 +2198,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Mon",
     "fullDate": "April 6, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-05T20:43:23.0",
+    "sleepEndTimestampGMT": "2026-04-05T23:34:23.0"
   },
   {
     "date": "2026-04-07",
@@ -2160,7 +2248,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Tue",
     "fullDate": "April 7, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-06T18:52:12.0",
+    "sleepEndTimestampGMT": "2026-04-07T00:31:12.0"
   },
   {
     "date": "2026-04-08",
@@ -2208,7 +2298,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Wed",
     "fullDate": "April 8, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-07T19:08:16.0",
+    "sleepEndTimestampGMT": "2026-04-08T01:08:16.0"
   },
   {
     "date": "2026-04-09",
@@ -2256,7 +2348,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Thu",
     "fullDate": "April 9, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-08T20:52:30.0",
+    "sleepEndTimestampGMT": "2026-04-09T00:47:10.0"
   },
   {
     "date": "2026-04-10",
@@ -2304,7 +2398,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Fri",
     "fullDate": "April 10, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-09T18:55:15.0",
+    "sleepEndTimestampGMT": "2026-04-10T00:37:15.0"
   },
   {
     "date": "2026-04-11",
@@ -2352,7 +2448,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sat",
     "fullDate": "April 11, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-10T20:45:34.0",
+    "sleepEndTimestampGMT": "2026-04-11T03:52:34.0"
   },
   {
     "date": "2026-04-12",
@@ -2400,7 +2498,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sun",
     "fullDate": "April 12, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-11T21:38:36.0",
+    "sleepEndTimestampGMT": "2026-04-12T05:03:36.0"
   },
   {
     "date": "2026-04-13",
@@ -2448,7 +2548,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Mon",
     "fullDate": "April 13, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-12T21:48:11.0",
+    "sleepEndTimestampGMT": "2026-04-13T02:05:08.0"
   },
   {
     "date": "2026-04-14",
@@ -2496,7 +2598,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Tue",
     "fullDate": "April 14, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-13T23:14:11.0",
+    "sleepEndTimestampGMT": "2026-04-14T04:53:44.0"
   },
   {
     "date": "2026-04-15",
@@ -2544,7 +2648,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Wed",
     "fullDate": "April 15, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-14T21:07:44.0",
+    "sleepEndTimestampGMT": "2026-04-15T02:05:14.0"
   },
   {
     "date": "2026-04-16",
@@ -2592,7 +2698,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Thu",
     "fullDate": "April 16, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-15T22:06:11.0",
+    "sleepEndTimestampGMT": "2026-04-16T02:05:09.0"
   },
   {
     "date": "2026-04-17",
@@ -2640,7 +2748,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Fri",
     "fullDate": "April 17, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-17T01:13:11.0",
+    "sleepEndTimestampGMT": "2026-04-17T06:37:11.0"
   },
   {
     "date": "2026-04-18",
@@ -2688,7 +2798,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sat",
     "fullDate": "April 18, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-18T00:30:11.0",
+    "sleepEndTimestampGMT": "2026-04-18T06:22:11.0"
   },
   {
     "date": "2026-04-19",
@@ -2736,7 +2848,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sun",
     "fullDate": "April 19, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-18T23:03:10.0",
+    "sleepEndTimestampGMT": "2026-04-19T00:15:10.0"
   },
   {
     "date": "2026-04-20",
@@ -2784,7 +2898,9 @@ export const mockWellnessData: WellnessData[] = [
     "respirationLow": 0,
     "respirationAvg": 0,
     "bedtimeHour": 0,
-    "wakeTimeHour": 0
+    "wakeTimeHour": 0,
+    "sleepStartTimestampGMT": null,
+    "sleepEndTimestampGMT": null
   },
   {
     "date": "2026-04-21",
@@ -2832,7 +2948,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Tue",
     "fullDate": "April 21, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-20T22:43:59.0",
+    "sleepEndTimestampGMT": "2026-04-21T03:49:59.0"
   },
   {
     "date": "2026-04-22",
@@ -2880,7 +2998,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Wed",
     "fullDate": "April 22, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-21T17:38:02.0",
+    "sleepEndTimestampGMT": "2026-04-22T01:10:33.0"
   },
   {
     "date": "2026-04-23",
@@ -2928,7 +3048,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Thu",
     "fullDate": "April 23, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-22T20:36:33.0",
+    "sleepEndTimestampGMT": "2026-04-23T00:41:33.0"
   },
   {
     "date": "2026-04-24",
@@ -2976,7 +3098,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Fri",
     "fullDate": "April 24, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-23T18:01:28.0",
+    "sleepEndTimestampGMT": "2026-04-24T00:45:28.0"
   },
   {
     "date": "2026-04-25",
@@ -3024,7 +3148,9 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sat",
     "fullDate": "April 25, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-24T20:32:21.0",
+    "sleepEndTimestampGMT": "2026-04-24T23:47:21.0"
   },
   {
     "date": "2026-04-26",
@@ -3072,11 +3198,1897 @@ export const mockWellnessData: WellnessData[] = [
     "day": "Sun",
     "fullDate": "April 26, 2026",
     "caffeineCups": 0,
-    "hasAlcohol": false
+    "hasAlcohol": false,
+    "sleepStartTimestampGMT": "2026-04-26T01:46:08.0",
+    "sleepEndTimestampGMT": "2026-04-26T04:48:08.0"
+  },
+  {
+    "date": "2026-04-27",
+    "dayOfWeek": "Mon",
+    "totalSteps": 7796,
+    "dailyStepGoal": 6960,
+    "restingHeartRate": 57,
+    "maxHeartRate": 142,
+    "minHeartRate": 49,
+    "maxAvgHeartRate": 142,
+    "minAvgHeartRate": 51,
+    "totalKilocalories": 2351,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 11,
+    "overallScore": 73,
+    "durationScore": 60,
+    "remScore": 85,
+    "remDurationMinutes": 73,
+    "deepDurationMinutes": 68,
+    "lightDurationMinutes": 195,
+    "hrv": 49,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-04-26T20:34:09.0",
+    "sleepEndTimestampGMT": "2026-04-27T02:21:09.0",
+    "day": "Mon",
+    "fullDate": "April 27, 2026",
+    "steps": 7796,
+    "stepGoal": 6960,
+    "rhr": 57,
+    "avgHr": 59,
+    "sleepScore": 73,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.6,
+    "remDuration": 1.2,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2351,
+    "intensityMinutes": 11,
+    "intensityGoal": 150,
+    "respirationHigh": 29,
+    "respirationLow": 9,
+    "respirationAvg": 16.57,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-04-28",
+    "dayOfWeek": "Tue",
+    "totalSteps": 11015,
+    "dailyStepGoal": 7130,
+    "restingHeartRate": 56,
+    "maxHeartRate": 150,
+    "minHeartRate": 47,
+    "maxAvgHeartRate": 147,
+    "minAvgHeartRate": 48,
+    "totalKilocalories": 2621,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 8,
+    "vigorousIntensityMinutes": 27,
+    "overallScore": 72,
+    "durationScore": 59,
+    "remScore": 74,
+    "remDurationMinutes": 60,
+    "deepDurationMinutes": 68,
+    "lightDurationMinutes": 203,
+    "hrv": 53,
+    "alcoholConsumed": false,
+    "caffeineConsumed": true,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-04-27T21:13:20.0",
+    "sleepEndTimestampGMT": "2026-04-28T02:46:03.0",
+    "day": "Tue",
+    "fullDate": "April 28, 2026",
+    "steps": 11015,
+    "stepGoal": 7130,
+    "rhr": 56,
+    "avgHr": 59,
+    "sleepScore": 72,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.5,
+    "remDuration": 1,
+    "caffeineCups": 1,
+    "hasAlcohol": false,
+    "caloriesBurned": 2621,
+    "intensityMinutes": 35,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 8,
+    "respirationAvg": 16.61,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 21
+  },
+  {
+    "date": "2026-04-29",
+    "dayOfWeek": "Wed",
+    "totalSteps": 10944,
+    "dailyStepGoal": 7910,
+    "restingHeartRate": 56,
+    "maxHeartRate": 120,
+    "minHeartRate": 50,
+    "maxAvgHeartRate": 120,
+    "minAvgHeartRate": 51,
+    "totalKilocalories": 2395,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 6,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 72,
+    "durationScore": 62,
+    "remScore": 76,
+    "remDurationMinutes": 66,
+    "deepDurationMinutes": 86,
+    "lightDurationMinutes": 193,
+    "hrv": 47,
+    "alcoholConsumed": false,
+    "caffeineConsumed": true,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-04-28T21:00:03.0",
+    "sleepEndTimestampGMT": "2026-04-29T02:49:03.0",
+    "day": "Wed",
+    "fullDate": "April 29, 2026",
+    "steps": 10944,
+    "stepGoal": 7910,
+    "rhr": 56,
+    "avgHr": 60,
+    "sleepScore": 72,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.8,
+    "remDuration": 1.1,
+    "caffeineCups": 1,
+    "hasAlcohol": false,
+    "caloriesBurned": 2395,
+    "intensityMinutes": 6,
+    "intensityGoal": 150,
+    "respirationHigh": 21,
+    "respirationLow": 10,
+    "respirationAvg": 16.23,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 21
+  },
+  {
+    "date": "2026-04-30",
+    "dayOfWeek": "Thu",
+    "totalSteps": 3235,
+    "dailyStepGoal": 8520,
+    "restingHeartRate": 55,
+    "maxHeartRate": 97,
+    "minHeartRate": 51,
+    "maxAvgHeartRate": 97,
+    "minAvgHeartRate": 52,
+    "totalKilocalories": 2171,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 75,
+    "durationScore": 69,
+    "remScore": 63,
+    "remDurationMinutes": 42,
+    "deepDurationMinutes": 119,
+    "lightDurationMinutes": 180,
+    "hrv": 47,
+    "alcoholConsumed": false,
+    "caffeineConsumed": true,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-04-29T19:27:20.0",
+    "sleepEndTimestampGMT": "2026-04-30T01:11:40.0",
+    "day": "Thu",
+    "fullDate": "April 30, 2026",
+    "steps": 3235,
+    "stepGoal": 8520,
+    "rhr": 55,
+    "avgHr": 61,
+    "sleepScore": 75,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.7,
+    "remDuration": 0.7,
+    "caffeineCups": 1,
+    "hasAlcohol": false,
+    "caloriesBurned": 2171,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 9,
+    "respirationAvg": 16.4,
+    "bedtimeHour": 13,
+    "wakeTimeHour": 19
+  },
+  {
+    "date": "2026-05-01",
+    "dayOfWeek": "Fri",
+    "totalSteps": 12645,
+    "dailyStepGoal": 8000,
+    "restingHeartRate": 54,
+    "maxHeartRate": 178,
+    "minHeartRate": 44,
+    "maxAvgHeartRate": 177,
+    "minAvgHeartRate": 48,
+    "totalKilocalories": 2772,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 15,
+    "vigorousIntensityMinutes": 37,
+    "overallScore": 53,
+    "durationScore": 33,
+    "remScore": 94,
+    "remDurationMinutes": 55,
+    "deepDurationMinutes": 60,
+    "lightDurationMinutes": 123,
+    "hrv": 55,
+    "alcoholConsumed": true,
+    "caffeineConsumed": true,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-04-30T20:48:40.0",
+    "sleepEndTimestampGMT": "2026-05-01T00:46:22.0",
+    "day": "Fri",
+    "fullDate": "May 1, 2026",
+    "steps": 12645,
+    "stepGoal": 8000,
+    "rhr": 54,
+    "avgHr": 53,
+    "sleepScore": 53,
+    "sleepStatus": "Poor",
+    "sleepDuration": 4,
+    "remDuration": 0.9,
+    "caffeineCups": 1,
+    "hasAlcohol": true,
+    "caloriesBurned": 2772,
+    "intensityMinutes": 52,
+    "intensityGoal": 150,
+    "respirationHigh": 21,
+    "respirationLow": 9,
+    "respirationAvg": 15.12,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 19
+  },
+  {
+    "date": "2026-05-02",
+    "dayOfWeek": "Sat",
+    "totalSteps": 13687,
+    "dailyStepGoal": 8470,
+    "restingHeartRate": 54,
+    "maxHeartRate": 159,
+    "minHeartRate": 53,
+    "maxAvgHeartRate": 157,
+    "minAvgHeartRate": 55,
+    "totalKilocalories": 2773,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 21,
+    "vigorousIntensityMinutes": 25,
+    "overallScore": 47,
+    "durationScore": 58,
+    "remScore": 0,
+    "remDurationMinutes": 0,
+    "deepDurationMinutes": 107,
+    "lightDurationMinutes": 222,
+    "hrv": 39,
+    "alcoholConsumed": true,
+    "caffeineConsumed": true,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-05-01T20:06:11.0",
+    "sleepEndTimestampGMT": "2026-05-02T02:30:11.0",
+    "day": "Sat",
+    "fullDate": "May 2, 2026",
+    "steps": 13687,
+    "stepGoal": 8470,
+    "rhr": 54,
+    "avgHr": 63,
+    "sleepScore": 47,
+    "sleepStatus": "Poor",
+    "sleepDuration": 5.5,
+    "remDuration": 0,
+    "caffeineCups": 1,
+    "hasAlcohol": true,
+    "caloriesBurned": 2773,
+    "intensityMinutes": 46,
+    "intensityGoal": 150,
+    "respirationHigh": 24,
+    "respirationLow": 10,
+    "respirationAvg": 17.69,
+    "bedtimeHour": 14,
+    "wakeTimeHour": 21
+  },
+  {
+    "date": "2026-05-03",
+    "dayOfWeek": "Sun",
+    "totalSteps": 8960,
+    "dailyStepGoal": 9520,
+    "restingHeartRate": 54,
+    "maxHeartRate": 97,
+    "minHeartRate": 53,
+    "maxAvgHeartRate": 95,
+    "minAvgHeartRate": 54,
+    "totalKilocalories": 2270,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 7,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 64,
+    "durationScore": 52,
+    "remScore": 67,
+    "remDurationMinutes": 44,
+    "deepDurationMinutes": 87,
+    "lightDurationMinutes": 175,
+    "hrv": 46,
+    "alcoholConsumed": true,
+    "caffeineConsumed": true,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-02T19:56:44.0",
+    "sleepEndTimestampGMT": "2026-05-03T01:23:08.0",
+    "day": "Sun",
+    "fullDate": "May 3, 2026",
+    "steps": 8960,
+    "stepGoal": 9520,
+    "rhr": 54,
+    "avgHr": 60,
+    "sleepScore": 64,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.1,
+    "remDuration": 0.7,
+    "caffeineCups": 1,
+    "hasAlcohol": true,
+    "caloriesBurned": 2270,
+    "intensityMinutes": 7,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 7,
+    "respirationAvg": 17.01,
+    "bedtimeHour": 14,
+    "wakeTimeHour": 19
+  },
+  {
+    "date": "2026-05-04",
+    "dayOfWeek": "Mon",
+    "totalSteps": 6927,
+    "dailyStepGoal": 9470,
+    "restingHeartRate": 54,
+    "maxHeartRate": 110,
+    "minHeartRate": 46,
+    "maxAvgHeartRate": 106,
+    "minAvgHeartRate": 48,
+    "totalKilocalories": 2238,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 74,
+    "durationScore": 69,
+    "remScore": 71,
+    "remDurationMinutes": 58,
+    "deepDurationMinutes": 95,
+    "lightDurationMinutes": 201,
+    "hrv": 40,
+    "alcoholConsumed": false,
+    "caffeineConsumed": true,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-03T20:03:08.0",
+    "sleepEndTimestampGMT": "2026-05-04T02:12:47.0",
+    "day": "Mon",
+    "fullDate": "May 4, 2026",
+    "steps": 6927,
+    "stepGoal": 9470,
+    "rhr": 54,
+    "avgHr": 60,
+    "sleepScore": 74,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.9,
+    "remDuration": 1,
+    "caffeineCups": 1,
+    "hasAlcohol": false,
+    "caloriesBurned": 2238,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 24,
+    "respirationLow": 10,
+    "respirationAvg": 17.39,
+    "bedtimeHour": 14,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-05-05",
+    "dayOfWeek": "Tue",
+    "totalSteps": 5571,
+    "dailyStepGoal": 8970,
+    "restingHeartRate": 53,
+    "maxHeartRate": 109,
+    "minHeartRate": 48,
+    "maxAvgHeartRate": 107,
+    "minAvgHeartRate": 49,
+    "totalKilocalories": 2210,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 83,
+    "durationScore": 78,
+    "remScore": 76,
+    "remDurationMinutes": 81,
+    "deepDurationMinutes": 55,
+    "lightDurationMinutes": 286,
+    "hrv": 54,
+    "alcoholConsumed": true,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-04T20:44:47.0",
+    "sleepEndTimestampGMT": "2026-05-05T03:47:47.0",
+    "day": "Tue",
+    "fullDate": "May 5, 2026",
+    "steps": 5571,
+    "stepGoal": 8970,
+    "rhr": 53,
+    "avgHr": 55,
+    "sleepScore": 83,
+    "sleepStatus": "Good",
+    "sleepDuration": 7,
+    "remDuration": 1.4,
+    "caffeineCups": 0,
+    "hasAlcohol": true,
+    "caloriesBurned": 2210,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 23,
+    "respirationLow": 8,
+    "respirationAvg": 15.57,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 22
+  },
+  {
+    "date": "2026-05-06",
+    "dayOfWeek": "Wed",
+    "totalSteps": 3663,
+    "dailyStepGoal": 8290,
+    "restingHeartRate": 53,
+    "maxHeartRate": 121,
+    "minHeartRate": 49,
+    "maxAvgHeartRate": 121,
+    "minAvgHeartRate": 50,
+    "totalKilocalories": 2494,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 72,
+    "durationScore": 62,
+    "remScore": 83,
+    "remDurationMinutes": 106,
+    "deepDurationMinutes": 35,
+    "lightDurationMinutes": 206,
+    "hrv": 52,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-05T18:33:51.0",
+    "sleepEndTimestampGMT": "2026-05-06T00:20:19.0",
+    "day": "Wed",
+    "fullDate": "May 6, 2026",
+    "steps": 3663,
+    "stepGoal": 8290,
+    "rhr": 53,
+    "avgHr": 56,
+    "sleepScore": 72,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.8,
+    "remDuration": 1.8,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2494,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 21,
+    "respirationLow": 7,
+    "respirationAvg": 15.57,
+    "bedtimeHour": 13,
+    "wakeTimeHour": 18
+  },
+  {
+    "date": "2026-05-07",
+    "dayOfWeek": "Thu",
+    "totalSteps": 11623,
+    "dailyStepGoal": 7370,
+    "restingHeartRate": 53,
+    "maxHeartRate": 177,
+    "minHeartRate": 51,
+    "maxAvgHeartRate": 174,
+    "minAvgHeartRate": 52,
+    "totalKilocalories": 2941,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 16,
+    "vigorousIntensityMinutes": 46,
+    "overallScore": 71,
+    "durationScore": 70,
+    "remScore": 64,
+    "remDurationMinutes": 47,
+    "deepDurationMinutes": 77,
+    "lightDurationMinutes": 234,
+    "hrv": 37,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-05-06T20:10:10.0",
+    "sleepEndTimestampGMT": "2026-05-07T02:31:10.0",
+    "day": "Thu",
+    "fullDate": "May 7, 2026",
+    "steps": 11623,
+    "stepGoal": 7370,
+    "rhr": 53,
+    "avgHr": 62,
+    "sleepScore": 71,
+    "sleepStatus": "Fair",
+    "sleepDuration": 6,
+    "remDuration": 0.8,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2941,
+    "intensityMinutes": 62,
+    "intensityGoal": 150,
+    "respirationHigh": 23,
+    "respirationLow": 9,
+    "respirationAvg": 17.5,
+    "bedtimeHour": 14,
+    "wakeTimeHour": 21
+  },
+  {
+    "date": "2026-05-08",
+    "dayOfWeek": "Fri",
+    "totalSteps": 8460,
+    "dailyStepGoal": 7800,
+    "restingHeartRate": 54,
+    "maxHeartRate": 111,
+    "minHeartRate": 50,
+    "maxAvgHeartRate": 109,
+    "minAvgHeartRate": 54,
+    "totalKilocalories": 2259,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 64,
+    "durationScore": 52,
+    "remScore": 86,
+    "remDurationMinutes": 67,
+    "deepDurationMinutes": 45,
+    "lightDurationMinutes": 194,
+    "hrv": 39,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-07T20:26:30.0",
+    "sleepEndTimestampGMT": "2026-05-08T01:35:30.0",
+    "day": "Fri",
+    "fullDate": "May 8, 2026",
+    "steps": 8460,
+    "stepGoal": 7800,
+    "rhr": 54,
+    "avgHr": 61,
+    "sleepScore": 64,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.1,
+    "remDuration": 1.1,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2259,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 8,
+    "respirationAvg": 16.73,
+    "bedtimeHour": 14,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-05-09",
+    "dayOfWeek": "Sat",
+    "totalSteps": 9333,
+    "dailyStepGoal": 7940,
+    "restingHeartRate": 54,
+    "maxHeartRate": 162,
+    "minHeartRate": 54,
+    "maxAvgHeartRate": 158,
+    "minAvgHeartRate": 55,
+    "totalKilocalories": 2939,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 14,
+    "vigorousIntensityMinutes": 46,
+    "overallScore": 57,
+    "durationScore": 73,
+    "remScore": 65,
+    "remDurationMinutes": 54,
+    "deepDurationMinutes": 95,
+    "lightDurationMinutes": 248,
+    "hrv": 35,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-05-08T20:10:30.0",
+    "sleepEndTimestampGMT": "2026-05-09T03:41:30.0",
+    "day": "Sat",
+    "fullDate": "May 9, 2026",
+    "steps": 9333,
+    "stepGoal": 7940,
+    "rhr": 54,
+    "avgHr": 63,
+    "sleepScore": 57,
+    "sleepStatus": "Poor",
+    "sleepDuration": 6.6,
+    "remDuration": 0.9,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2939,
+    "intensityMinutes": 60,
+    "intensityGoal": 150,
+    "respirationHigh": 24,
+    "respirationLow": 11,
+    "respirationAvg": 17.93,
+    "bedtimeHour": 14,
+    "wakeTimeHour": 22
+  },
+  {
+    "date": "2026-05-10",
+    "dayOfWeek": "Sun",
+    "totalSteps": 3240,
+    "dailyStepGoal": 8220,
+    "restingHeartRate": 54,
+    "maxHeartRate": 125,
+    "minHeartRate": 51,
+    "maxAvgHeartRate": 125,
+    "minAvgHeartRate": 52,
+    "totalKilocalories": 2540,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 34,
+    "durationScore": 29,
+    "remScore": 0,
+    "remDurationMinutes": 0,
+    "deepDurationMinutes": 65,
+    "lightDurationMinutes": 158,
+    "hrv": 39,
+    "alcoholConsumed": false,
+    "caffeineConsumed": true,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-10T00:47:11.0",
+    "sleepEndTimestampGMT": "2026-05-10T05:13:11.0",
+    "day": "Sun",
+    "fullDate": "May 10, 2026",
+    "steps": 3240,
+    "stepGoal": 8220,
+    "rhr": 54,
+    "avgHr": 67,
+    "sleepScore": 34,
+    "sleepStatus": "Poor",
+    "sleepDuration": 3.7,
+    "remDuration": 0,
+    "caffeineCups": 1,
+    "hasAlcohol": false,
+    "caloriesBurned": 2540,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 7,
+    "respirationAvg": 17.23,
+    "bedtimeHour": 19,
+    "wakeTimeHour": 23
+  },
+  {
+    "date": "2026-05-11",
+    "dayOfWeek": "Mon",
+    "totalSteps": 6757,
+    "dailyStepGoal": 7730,
+    "restingHeartRate": 53,
+    "maxHeartRate": 166,
+    "minHeartRate": 47,
+    "maxAvgHeartRate": 162,
+    "minAvgHeartRate": 48,
+    "totalKilocalories": 2582,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 17,
+    "vigorousIntensityMinutes": 31,
+    "overallScore": 85,
+    "durationScore": 74,
+    "remScore": 100,
+    "remDurationMinutes": 98,
+    "deepDurationMinutes": 93,
+    "lightDurationMinutes": 212,
+    "hrv": 52,
+    "alcoholConsumed": false,
+    "caffeineConsumed": true,
+    "exerciseLogged": true,
+    "sleepStartTimestampGMT": "2026-05-10T19:17:10.0",
+    "sleepEndTimestampGMT": "2026-05-11T02:00:10.0",
+    "day": "Mon",
+    "fullDate": "May 11, 2026",
+    "steps": 6757,
+    "stepGoal": 7730,
+    "rhr": 53,
+    "avgHr": 55,
+    "sleepScore": 85,
+    "sleepStatus": "Good",
+    "sleepDuration": 6.7,
+    "remDuration": 1.6,
+    "caffeineCups": 1,
+    "hasAlcohol": false,
+    "caloriesBurned": 2582,
+    "intensityMinutes": 48,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 9,
+    "respirationAvg": 16.09,
+    "bedtimeHour": 13,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-05-12",
+    "dayOfWeek": "Tue",
+    "totalSteps": 3742,
+    "dailyStepGoal": 7540,
+    "restingHeartRate": 54,
+    "maxHeartRate": 111,
+    "minHeartRate": 51,
+    "maxAvgHeartRate": 110,
+    "minAvgHeartRate": 53,
+    "totalKilocalories": 2223,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 56,
+    "durationScore": 43,
+    "remScore": 62,
+    "remDurationMinutes": 33,
+    "deepDurationMinutes": 53,
+    "lightDurationMinutes": 189,
+    "hrv": 34,
+    "alcoholConsumed": true,
+    "caffeineConsumed": true,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-11T21:09:21.0",
+    "sleepEndTimestampGMT": "2026-05-12T02:00:21.0",
+    "day": "Tue",
+    "fullDate": "May 12, 2026",
+    "steps": 3742,
+    "stepGoal": 7540,
+    "rhr": 54,
+    "avgHr": 62,
+    "sleepScore": 56,
+    "sleepStatus": "Poor",
+    "sleepDuration": 4.6,
+    "remDuration": 0.6,
+    "caffeineCups": 1,
+    "hasAlcohol": true,
+    "caloriesBurned": 2223,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 10,
+    "respirationAvg": 17.68,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-05-13",
+    "dayOfWeek": "Wed",
+    "totalSteps": 3627,
+    "dailyStepGoal": 6780,
+    "restingHeartRate": 55,
+    "maxHeartRate": 121,
+    "minHeartRate": 51,
+    "maxAvgHeartRate": 119,
+    "minAvgHeartRate": 52,
+    "totalKilocalories": 2327,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 76,
+    "durationScore": 69,
+    "remScore": 66,
+    "remDurationMinutes": 53,
+    "deepDurationMinutes": 80,
+    "lightDurationMinutes": 247,
+    "hrv": 44,
+    "alcoholConsumed": true,
+    "caffeineConsumed": true,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-12T18:59:10.0",
+    "sleepEndTimestampGMT": "2026-05-13T01:19:10.0",
+    "day": "Wed",
+    "fullDate": "May 13, 2026",
+    "steps": 3627,
+    "stepGoal": 6780,
+    "rhr": 55,
+    "avgHr": 58,
+    "sleepScore": 76,
+    "sleepStatus": "Fair",
+    "sleepDuration": 6.3,
+    "remDuration": 0.9,
+    "caffeineCups": 1,
+    "hasAlcohol": true,
+    "caloriesBurned": 2327,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 21,
+    "respirationLow": 11,
+    "respirationAvg": 16.69,
+    "bedtimeHour": 13,
+    "wakeTimeHour": 19
+  },
+  {
+    "date": "2026-05-14",
+    "dayOfWeek": "Thu",
+    "totalSteps": 9498,
+    "dailyStepGoal": 6150,
+    "restingHeartRate": 55,
+    "maxHeartRate": 128,
+    "minHeartRate": 57,
+    "maxAvgHeartRate": 120,
+    "minAvgHeartRate": 58,
+    "totalKilocalories": 2610,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 24,
+    "durationScore": 0,
+    "remScore": null,
+    "remDurationMinutes": 0,
+    "deepDurationMinutes": 0,
+    "lightDurationMinutes": 14,
+    "hrv": 39,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-14T00:00:10.0",
+    "sleepEndTimestampGMT": "2026-05-14T00:14:10.0",
+    "day": "Thu",
+    "fullDate": "May 14, 2026",
+    "steps": 9498,
+    "stepGoal": 6150,
+    "rhr": 55,
+    "avgHr": 70,
+    "sleepScore": 24,
+    "sleepStatus": "Poor",
+    "sleepDuration": 0.2,
+    "remDuration": 0,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2610,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 21,
+    "respirationLow": 17,
+    "respirationAvg": 20.01,
+    "bedtimeHour": 18,
+    "wakeTimeHour": 18
+  },
+  {
+    "date": "2026-05-15",
+    "dayOfWeek": "Fri",
+    "totalSteps": 6017,
+    "dailyStepGoal": 6490,
+    "restingHeartRate": 55,
+    "maxHeartRate": 122,
+    "minHeartRate": 48,
+    "maxAvgHeartRate": 118,
+    "minAvgHeartRate": 49,
+    "totalKilocalories": 2293,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 37,
+    "durationScore": 19,
+    "remScore": 0,
+    "remDurationMinutes": 0,
+    "deepDurationMinutes": 107,
+    "lightDurationMinutes": 83,
+    "hrv": 38,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-14T21:26:10.0",
+    "sleepEndTimestampGMT": "2026-05-15T00:35:33.0",
+    "day": "Fri",
+    "fullDate": "May 15, 2026",
+    "steps": 6017,
+    "stepGoal": 6490,
+    "rhr": 55,
+    "avgHr": 60,
+    "sleepScore": 37,
+    "sleepStatus": "Poor",
+    "sleepDuration": 3.2,
+    "remDuration": 0,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2293,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 8,
+    "respirationAvg": 17.64,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 19
+  },
+  {
+    "date": "2026-05-16",
+    "dayOfWeek": "Sat",
+    "totalSteps": 3452,
+    "dailyStepGoal": 6450,
+    "restingHeartRate": 53,
+    "maxHeartRate": 102,
+    "minHeartRate": 46,
+    "maxAvgHeartRate": 98,
+    "minAvgHeartRate": 47,
+    "totalKilocalories": 2169,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 57,
+    "durationScore": 38,
+    "remScore": 95,
+    "remDurationMinutes": 74,
+    "deepDurationMinutes": 78,
+    "lightDurationMinutes": 106,
+    "hrv": 55,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-15T21:42:10.0",
+    "sleepEndTimestampGMT": "2026-05-16T02:00:26.0",
+    "day": "Sat",
+    "fullDate": "May 16, 2026",
+    "steps": 3452,
+    "stepGoal": 6450,
+    "rhr": 53,
+    "avgHr": 53,
+    "sleepScore": 57,
+    "sleepStatus": "Poor",
+    "sleepDuration": 4.3,
+    "remDuration": 1.2,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2169,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 20,
+    "respirationLow": 9,
+    "respirationAvg": 15.5,
+    "bedtimeHour": 16,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-05-17",
+    "dayOfWeek": "Sun",
+    "totalSteps": 4793,
+    "dailyStepGoal": 5850,
+    "restingHeartRate": 53,
+    "maxHeartRate": 121,
+    "minHeartRate": 55,
+    "maxAvgHeartRate": 121,
+    "minAvgHeartRate": 57,
+    "totalKilocalories": 2446,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 48,
+    "durationScore": 31,
+    "remScore": 62,
+    "remDurationMinutes": 28,
+    "deepDurationMinutes": 76,
+    "lightDurationMinutes": 129,
+    "hrv": 32,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-16T22:06:26.0",
+    "sleepEndTimestampGMT": "2026-05-17T02:00:26.0",
+    "day": "Sun",
+    "fullDate": "May 17, 2026",
+    "steps": 4793,
+    "stepGoal": 5850,
+    "rhr": 53,
+    "avgHr": 64,
+    "sleepScore": 48,
+    "sleepStatus": "Poor",
+    "sleepDuration": 3.9,
+    "remDuration": 0.5,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2446,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 24,
+    "respirationLow": 10,
+    "respirationAvg": 18.77,
+    "bedtimeHour": 16,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-05-18",
+    "dayOfWeek": "Mon",
+    "totalSteps": 2885,
+    "dailyStepGoal": 5640,
+    "restingHeartRate": 55,
+    "maxHeartRate": 128,
+    "minHeartRate": 54,
+    "maxAvgHeartRate": 123,
+    "minAvgHeartRate": 56,
+    "totalKilocalories": 2462,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 56,
+    "durationScore": 49,
+    "remScore": 61,
+    "remDurationMinutes": 120,
+    "deepDurationMinutes": 17,
+    "lightDurationMinutes": 160,
+    "hrv": 42,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-18T02:17:11.0",
+    "sleepEndTimestampGMT": "2026-05-18T07:23:54.0",
+    "day": "Mon",
+    "fullDate": "May 18, 2026",
+    "steps": 2885,
+    "stepGoal": 5640,
+    "rhr": 55,
+    "avgHr": 64,
+    "sleepScore": 56,
+    "sleepStatus": "Poor",
+    "sleepDuration": 5,
+    "remDuration": 2,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2462,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 21,
+    "respirationLow": 9,
+    "respirationAvg": 15.7,
+    "bedtimeHour": 20,
+    "wakeTimeHour": 1
+  },
+  {
+    "date": "2026-05-19",
+    "dayOfWeek": "Tue",
+    "totalSteps": 2564,
+    "dailyStepGoal": 5090,
+    "restingHeartRate": 54,
+    "maxHeartRate": 94,
+    "minHeartRate": 48,
+    "maxAvgHeartRate": 93,
+    "minAvgHeartRate": 51,
+    "totalKilocalories": 2165,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 72,
+    "durationScore": 70,
+    "remScore": 61,
+    "remDurationMinutes": 44,
+    "deepDurationMinutes": 54,
+    "lightDurationMinutes": 287,
+    "hrv": 44,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-18T19:18:54.0",
+    "sleepEndTimestampGMT": "2026-05-19T01:59:54.0",
+    "day": "Tue",
+    "fullDate": "May 19, 2026",
+    "steps": 2564,
+    "stepGoal": 5090,
+    "rhr": 54,
+    "avgHr": 62,
+    "sleepScore": 72,
+    "sleepStatus": "Fair",
+    "sleepDuration": 6.4,
+    "remDuration": 0.7,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 2165,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 23,
+    "respirationLow": 7,
+    "respirationAvg": 17.1,
+    "bedtimeHour": 13,
+    "wakeTimeHour": 20
+  },
+  {
+    "date": "2026-05-20",
+    "dayOfWeek": "Wed",
+    "totalSteps": 434,
+    "dailyStepGoal": 4590,
+    "restingHeartRate": 54,
+    "maxHeartRate": 93,
+    "minHeartRate": 48,
+    "maxAvgHeartRate": 88,
+    "minAvgHeartRate": 49,
+    "totalKilocalories": 909,
+    "userIntensityMinutesGoal": 150,
+    "moderateIntensityMinutes": 0,
+    "vigorousIntensityMinutes": 0,
+    "overallScore": 65,
+    "durationScore": 52,
+    "remScore": 65,
+    "remDurationMinutes": 41,
+    "deepDurationMinutes": 54,
+    "lightDurationMinutes": 214,
+    "hrv": 60,
+    "alcoholConsumed": false,
+    "caffeineConsumed": false,
+    "exerciseLogged": false,
+    "sleepStartTimestampGMT": "2026-05-19T20:41:10.0",
+    "sleepEndTimestampGMT": "2026-05-20T02:00:10.0",
+    "day": "Wed",
+    "fullDate": "May 20, 2026",
+    "steps": 434,
+    "stepGoal": 4590,
+    "rhr": 54,
+    "avgHr": 54,
+    "sleepScore": 65,
+    "sleepStatus": "Fair",
+    "sleepDuration": 5.2,
+    "remDuration": 0.7,
+    "caffeineCups": 0,
+    "hasAlcohol": false,
+    "caloriesBurned": 909,
+    "intensityMinutes": 0,
+    "intensityGoal": 150,
+    "respirationHigh": 22,
+    "respirationLow": 8,
+    "respirationAvg": 15.15,
+    "bedtimeHour": 15,
+    "wakeTimeHour": 20
   }
 ];
 
 export const mockActivityLogs: ActivityLog[] = [
+  {
+    "activityId": "22845129397",
+    "Date": "2026-05-11",
+    "timestamp": "2026-05-11T21:38:25.000Z",
+    "activityType": "indoor_cardio",
+    "activityName": "Cardio",
+    "duration": "52:50",
+    "distance": 0,
+    "avgHr": 138,
+    "maxHr": 172,
+    "minHr": 86,
+    "totalKilocalories": 2011,
+    "aerobicTrainingEffect": 2.5999999046325684,
+    "anerobicTrainingEffect": 1.2000000476837158,
+    "vO2MaxValue": null,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 10,
+    "hrTimeInZone_2": 21,
+    "hrTimeInZone_3": 20,
+    "hrTimeInZone_4": 1,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-9397",
+    "type": "Indoor_cardio",
+    "title": "Cardio",
+    "date": "2026-05-11",
+    "durationMinutes": 52.84499918619792,
+    "kcal": 2011,
+    "activeKcal": 1680,
+    "restingKcal": 331,
+    "relativeEffort": 14,
+    "avgCadence": 0,
+    "maxCadence": 0,
+    "avgPower": 0,
+    "timeSeries": []
+  },
+  {
+    "activityId": "22819112406",
+    "Date": "2026-05-09",
+    "timestamp": "2026-05-09T16:07:36.000Z",
+    "activityType": "indoor_cardio",
+    "activityName": "Cardio",
+    "duration": "56:26",
+    "distance": 0,
+    "avgHr": 145,
+    "maxHr": 171,
+    "minHr": 93,
+    "totalKilocalories": 2447,
+    "aerobicTrainingEffect": 3,
+    "anerobicTrainingEffect": 1.899999976158142,
+    "vO2MaxValue": null,
+    "hrTimeInZone_0": 1,
+    "hrTimeInZone_1": 2,
+    "hrTimeInZone_2": 15,
+    "hrTimeInZone_3": 36,
+    "hrTimeInZone_4": 2,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-2406",
+    "type": "Indoor_cardio",
+    "title": "Cardio",
+    "date": "2026-05-09",
+    "durationMinutes": 56.44619954427083,
+    "kcal": 2447,
+    "activeKcal": 2095,
+    "restingKcal": 352,
+    "relativeEffort": 15,
+    "avgCadence": 0,
+    "maxCadence": 0,
+    "avgPower": 0,
+    "timeSeries": []
+  },
+  {
+    "activityId": "22798531020",
+    "Date": "2026-05-07",
+    "timestamp": "2026-05-07T20:18:15.000Z",
+    "activityType": "indoor_cardio",
+    "activityName": "Cardio",
+    "duration": "1:22:08",
+    "distance": 0,
+    "avgHr": 136,
+    "maxHr": 183,
+    "minHr": 78,
+    "totalKilocalories": 2925,
+    "aerobicTrainingEffect": 3.4000000953674316,
+    "anerobicTrainingEffect": 2.9000000953674316,
+    "vO2MaxValue": null,
+    "hrTimeInZone_0": 18,
+    "hrTimeInZone_1": 10,
+    "hrTimeInZone_2": 9,
+    "hrTimeInZone_3": 25,
+    "hrTimeInZone_4": 20,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-1020",
+    "type": "Indoor_cardio",
+    "title": "Cardio",
+    "date": "2026-05-07",
+    "durationMinutes": 82.14903157552084,
+    "kcal": 2925,
+    "activeKcal": 2413,
+    "restingKcal": 511,
+    "relativeEffort": 14,
+    "avgCadence": 0,
+    "maxCadence": 0,
+    "avgPower": 0,
+    "timeSeries": []
+  },
+  {
+    "activityId": "22741752166",
+    "Date": "2026-05-02",
+    "timestamp": "2026-05-02T23:48:52.000Z",
+    "activityType": "walking",
+    "activityName": "Bengaluru Walking",
+    "duration": "25:45",
+    "distance": 1.454,
+    "avgHr": 85,
+    "maxHr": 106,
+    "minHr": 65,
+    "totalKilocalories": 444,
+    "aerobicTrainingEffect": 0.30000001192092896,
+    "anerobicTrainingEffect": 0,
+    "vO2MaxValue": 49,
+    "hrTimeInZone_0": 26,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-2166",
+    "type": "Walking",
+    "title": "Bengaluru Walking",
+    "date": "2026-05-02",
+    "durationMinutes": 25.753084309895833,
+    "kcal": 444,
+    "activeKcal": 285,
+    "restingKcal": 159,
+    "relativeEffort": 9,
+    "pace": "177.12 min/km",
+    "avgCadence": 63.921875,
+    "maxCadence": 158,
+    "avgPower": 0,
+    "timeSeries": []
+  },
+  {
+    "activityId": "22736684698",
+    "Date": "2026-05-02",
+    "timestamp": "2026-05-02T16:13:40.000Z",
+    "activityType": "indoor_cardio",
+    "activityName": "Cardio",
+    "duration": "48:37",
+    "distance": 0,
+    "avgHr": 126,
+    "maxHr": 168,
+    "minHr": 73,
+    "totalKilocalories": 1617,
+    "aerobicTrainingEffect": 2.5,
+    "anerobicTrainingEffect": 1.100000023841858,
+    "vO2MaxValue": null,
+    "hrTimeInZone_0": 9,
+    "hrTimeInZone_1": 10,
+    "hrTimeInZone_2": 14,
+    "hrTimeInZone_3": 15,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-4698",
+    "type": "Indoor_cardio",
+    "title": "Cardio",
+    "date": "2026-05-02",
+    "durationMinutes": 48.6239990234375,
+    "kcal": 1617,
+    "activeKcal": 1316,
+    "restingKcal": 302,
+    "relativeEffort": 13,
+    "avgCadence": 0,
+    "maxCadence": 0,
+    "avgPower": 0,
+    "timeSeries": []
+  },
+  {
+    "activityId": "22725582496",
+    "Date": "2026-05-01",
+    "timestamp": "2026-05-01T18:16:14.000Z",
+    "activityType": "walking",
+    "activityName": "Bengaluru Walking",
+    "duration": "9:45",
+    "distance": 0.768,
+    "avgHr": 122,
+    "maxHr": 145,
+    "minHr": 110,
+    "totalKilocalories": 247,
+    "aerobicTrainingEffect": 0.30000001192092896,
+    "anerobicTrainingEffect": 0,
+    "vO2MaxValue": 48,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 5,
+    "hrTimeInZone_2": 5,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-2496",
+    "type": "Walking",
+    "title": "Bengaluru Walking",
+    "date": "2026-05-01",
+    "durationMinutes": 9.759933471679688,
+    "kcal": 247,
+    "activeKcal": 184,
+    "restingKcal": 63,
+    "relativeEffort": 12,
+    "pace": "127.13 min/km",
+    "avgCadence": 102.328125,
+    "maxCadence": 117,
+    "avgPower": 0,
+    "timeSeries": []
+  },
+  {
+    "activityId": "22725581174",
+    "Date": "2026-05-01",
+    "timestamp": "2026-05-01T17:36:36.000Z",
+    "activityType": "running",
+    "activityName": "Bengaluru - Easy Run",
+    "duration": "36:19",
+    "distance": 5.193,
+    "avgHr": 164,
+    "maxHr": 183,
+    "minHr": 93,
+    "totalKilocalories": 1906,
+    "aerobicTrainingEffect": 3.4000000953674316,
+    "anerobicTrainingEffect": 0,
+    "vO2MaxValue": 48,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 5,
+    "hrTimeInZone_3": 6,
+    "hrTimeInZone_4": 25,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-1174",
+    "type": "Running",
+    "title": "Bengaluru - Easy Run",
+    "date": "2026-05-01",
+    "durationMinutes": 36.3322998046875,
+    "kcal": 1906,
+    "activeKcal": 1680,
+    "restingKcal": 226,
+    "relativeEffort": 16,
+    "pace": "69.97 min/km",
+    "avgCadence": 165.015625,
+    "maxCadence": 173,
+    "avgPower": 266,
+    "timeSeries": [
+      {
+        "distance": 0.005,
+        "hr": 94,
+        "maxHr": 95,
+        "cadence": 6,
+        "maxCadence": 51,
+        "speed": 2.1816000223159793,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0.622,
+        "hr": 129,
+        "maxHr": 141,
+        "cadence": 81,
+        "maxCadence": 87,
+        "speed": 7.405199718475342,
+        "maxSpeed": 8.665200233459473
+      },
+      {
+        "distance": 0.633,
+        "hr": 97,
+        "maxHr": 98,
+        "cadence": 56,
+        "maxCadence": 78,
+        "speed": 6.109200096130372,
+        "maxSpeed": 5.30639991760254
+      },
+      {
+        "distance": 5.81,
+        "hr": 164,
+        "maxHr": 183,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 8.611199855804443,
+        "maxSpeed": 11.386800384521486
+      },
+      {
+        "distance": 7.331,
+        "hr": 159,
+        "maxHr": 170,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 9.122399711608887,
+        "maxSpeed": 10.213199615478516
+      },
+      {
+        "distance": 8.92,
+        "hr": 174,
+        "maxHr": 183,
+        "cadence": 83,
+        "maxCadence": 86,
+        "speed": 9.536399745941162,
+        "maxSpeed": 11.386800384521486
+      },
+      {
+        "distance": 10.387,
+        "hr": 173,
+        "maxHr": 181,
+        "cadence": 83,
+        "maxCadence": 86,
+        "speed": 7.765200233459473,
+        "maxSpeed": 9.943200302124025
+      }
+    ]
+  },
+  {
+    "activityId": "22699503724",
+    "Date": "2026-04-29",
+    "timestamp": "2026-04-29T14:20:42.000Z",
+    "activityType": "strength_training",
+    "activityName": "30-Minute Blast",
+    "duration": "27:12",
+    "distance": 0,
+    "avgHr": 86,
+    "maxHr": 134,
+    "minHr": 61,
+    "totalKilocalories": 381,
+    "aerobicTrainingEffect": 0.20000000298023224,
+    "anerobicTrainingEffect": 0,
+    "vO2MaxValue": null,
+    "hrTimeInZone_0": 22,
+    "hrTimeInZone_1": 4,
+    "hrTimeInZone_2": 1,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-3724",
+    "type": "Strength_training",
+    "title": "30-Minute Blast",
+    "date": "2026-04-29",
+    "durationMinutes": 27.214833577473957,
+    "kcal": 381,
+    "activeKcal": 214,
+    "restingKcal": 168,
+    "relativeEffort": 9,
+    "avgCadence": 0,
+    "maxCadence": 0,
+    "avgPower": 0,
+    "timeSeries": [
+      {
+        "distance": 0,
+        "hr": 95,
+        "maxHr": 103,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 104,
+        "maxHr": 108,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 113,
+        "maxHr": 123,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 127,
+        "maxHr": 134,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 118,
+        "maxHr": 133,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 92,
+        "maxHr": 100,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 98,
+        "maxHr": 108,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 108,
+        "maxHr": 109,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 95,
+        "maxHr": 101,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 98,
+        "maxHr": 103,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 98,
+        "maxHr": 107,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 103,
+        "maxHr": 110,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 80,
+        "maxHr": 104,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 76,
+        "maxHr": 100,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 87,
+        "maxHr": 99,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 85,
+        "maxHr": 98,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 78,
+        "maxHr": 84,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 83,
+        "maxHr": 93,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 99,
+        "maxHr": 109,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 85,
+        "maxHr": 94,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 72,
+        "maxHr": 84,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 77,
+        "maxHr": 84,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 67,
+        "maxHr": 75,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 96,
+        "maxHr": 103,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 75,
+        "maxHr": 88,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 0,
+        "hr": 77,
+        "maxHr": 79,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      }
+    ]
+  },
+  {
+    "activityId": "22689167716",
+    "Date": "2026-04-28",
+    "timestamp": "2026-04-28T17:48:13.000Z",
+    "activityType": "running",
+    "activityName": "Bengaluru - Easy Run",
+    "duration": "30:05",
+    "distance": 4.329,
+    "avgHr": 140,
+    "maxHr": 151,
+    "minHr": 89,
+    "totalKilocalories": 1337,
+    "aerobicTrainingEffect": 2.5,
+    "anerobicTrainingEffect": 0,
+    "vO2MaxValue": 50,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 15,
+    "hrTimeInZone_3": 14,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-7716",
+    "type": "Running",
+    "title": "Bengaluru - Easy Run",
+    "date": "2026-04-28",
+    "durationMinutes": 30.09835001627604,
+    "kcal": 1337,
+    "activeKcal": 1152,
+    "restingKcal": 184,
+    "relativeEffort": 14,
+    "pace": "69.53 min/km",
+    "avgCadence": 166.21875,
+    "maxCadence": 173,
+    "avgPower": 262,
+    "timeSeries": [
+      {
+        "distance": 0.023,
+        "hr": 90,
+        "maxHr": 90,
+        "cadence": 32,
+        "maxCadence": 81,
+        "speed": 5.162400054931641,
+        "maxSpeed": 6.0479998111724855
+      },
+      {
+        "distance": 0.669,
+        "hr": 129,
+        "maxHr": 143,
+        "cadence": 81,
+        "maxCadence": 87,
+        "speed": 7.747199821472169,
+        "maxSpeed": 8.733600425720216
+      },
+      {
+        "distance": 4.975,
+        "hr": 140,
+        "maxHr": 151,
+        "cadence": 84,
+        "maxCadence": 87,
+        "speed": 8.66159963607788,
+        "maxSpeed": 10.71360025405884
+      },
+      {
+        "distance": 6.469,
+        "hr": 143,
+        "maxHr": 151,
+        "cadence": 84,
+        "maxCadence": 87,
+        "speed": 8.964000034332276,
+        "maxSpeed": 10.0439998626709
+      },
+      {
+        "distance": 8.009,
+        "hr": 141,
+        "maxHr": 144,
+        "cadence": 83,
+        "maxCadence": 86,
+        "speed": 9.241199684143067,
+        "maxSpeed": 10.71360025405884
+      },
+      {
+        "distance": 8.659,
+        "hr": 141,
+        "maxHr": 146,
+        "cadence": 83,
+        "maxCadence": 85,
+        "speed": 7.646400260925294,
+        "maxSpeed": 9.169199752807616
+      }
+    ]
+  },
+  {
+    "activityId": "22676760931",
+    "Date": "2026-04-27",
+    "timestamp": "2026-04-27T17:48:49.000Z",
+    "activityType": "running",
+    "activityName": "Bengaluru - Benchmark Run",
+    "duration": "9:05",
+    "distance": 1.43,
+    "avgHr": 132,
+    "maxHr": 143,
+    "minHr": 87,
+    "totalKilocalories": 427,
+    "aerobicTrainingEffect": 2,
+    "anerobicTrainingEffect": 0,
+    "vO2MaxValue": null,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 6,
+    "hrTimeInZone_3": 2,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
+    "id": "act-0931",
+    "type": "Running",
+    "title": "Bengaluru - Benchmark Run",
+    "date": "2026-04-27",
+    "durationMinutes": 9.096449788411459,
+    "kcal": 427,
+    "activeKcal": 373,
+    "restingKcal": 54,
+    "relativeEffort": 13,
+    "pace": "63.64 min/km",
+    "avgCadence": 163.53125,
+    "maxCadence": 174,
+    "avgPower": 283,
+    "timeSeries": [
+      {
+        "distance": 0.282,
+        "hr": 114,
+        "maxHr": 126,
+        "cadence": 81,
+        "maxCadence": 87,
+        "speed": 8.467199993133546,
+        "maxSpeed": 10.71360025405884
+      },
+      {
+        "distance": 1.712,
+        "hr": 132,
+        "maxHr": 143,
+        "cadence": 82,
+        "maxCadence": 87,
+        "speed": 9.428399848937987,
+        "maxSpeed": 11.386800384521486
+      },
+      {
+        "distance": 2.577,
+        "hr": 136,
+        "maxHr": 143,
+        "cadence": 83,
+        "maxCadence": 86,
+        "speed": 10.378799629211427,
+        "maxSpeed": 11.386800384521486
+      },
+      {
+        "distance": 2.859,
+        "hr": 139,
+        "maxHr": 141,
+        "cadence": 80,
+        "maxCadence": 83,
+        "speed": 8.085600185394288,
+        "maxSpeed": 10.14480028152466
+      }
+    ]
+  },
   {
     "activityId": "22637594205",
     "Date": "2026-04-24",
@@ -3087,10 +5099,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 1.695,
     "avgHr": 134,
     "maxHr": 146,
+    "minHr": 63,
     "totalKilocalories": 528,
     "aerobicTrainingEffect": 2,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 50,
+    "hrTimeInZone_0": 1,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 4,
+    "hrTimeInZone_3": 6,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-4205",
     "type": "Running",
     "title": "Bengaluru Running",
@@ -3104,7 +5124,35 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 162.578125,
     "maxCadence": 173,
     "avgPower": 268,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 0.015,
+        "hr": 64,
+        "maxHr": 66,
+        "cadence": 33,
+        "maxCadence": 50,
+        "speed": 5.256000137329102,
+        "maxSpeed": 5.507999897003174
+      },
+      {
+        "distance": 1.676,
+        "hr": 135,
+        "maxHr": 146,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 9.025199890136719,
+        "maxSpeed": 10.515600013732909
+      },
+      {
+        "distance": 1.695,
+        "hr": 140,
+        "maxHr": 141,
+        "cadence": 50,
+        "maxCadence": 56,
+        "speed": 5.274000120162964,
+        "maxSpeed": 5.205599927902221
+      }
+    ]
   },
   {
     "activityId": "22593055334",
@@ -3116,10 +5164,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 3.815,
     "avgHr": 148,
     "maxHr": 160,
+    "minHr": 90,
     "totalKilocalories": 1332,
     "aerobicTrainingEffect": 2.4000000953674316,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 51,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 3,
+    "hrTimeInZone_3": 26,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-5334",
     "type": "Running",
     "title": "Bengaluru - Base",
@@ -3133,7 +5189,35 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 165.078125,
     "maxCadence": 173,
     "avgPower": 233,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 0.015,
+        "hr": 90,
+        "maxHr": 91,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 6.058799886703492,
+        "maxSpeed": 7.052399969100953
+      },
+      {
+        "distance": 3.83,
+        "hr": 148,
+        "maxHr": 160,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 7.714799594879151,
+        "maxSpeed": 9.003599739074708
+      },
+      {
+        "distance": 7.629,
+        "hr": 149,
+        "maxHr": 160,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 7.72199993133545,
+        "maxSpeed": 9.003599739074708
+      }
+    ]
   },
   {
     "activityId": "22477668635",
@@ -3145,10 +5229,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 5.013,
     "avgHr": 98,
     "maxHr": 116,
+    "minHr": 76,
     "totalKilocalories": 1467,
     "aerobicTrainingEffect": 0.699999988079071,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 52,
+    "hrTimeInZone_0": 53,
+    "hrTimeInZone_1": 28,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-8635",
     "type": "Walking",
     "title": "Alibag Sub-District Walking",
@@ -3174,10 +5266,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 7.671,
     "avgHr": 172,
     "maxHr": 194,
+    "minHr": 82,
     "totalKilocalories": 2803,
     "aerobicTrainingEffect": 3.9000000953674316,
     "anerobicTrainingEffect": 0.699999988079071,
     "vO2MaxValue": 52,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 2,
+    "hrTimeInZone_3": 6,
+    "hrTimeInZone_4": 27,
+    "hrTimeInZone_5": 14,
+    "hrTimeInZone_6": 0,
     "id": "act-1935",
     "type": "Running",
     "title": "New Delhi - Tempo",
@@ -3191,7 +5291,170 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 161.875,
     "maxCadence": 176,
     "avgPower": 277,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 0.007,
+        "hr": 83,
+        "maxHr": 84,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 3.132000017166138,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 1.523,
+        "hr": 145,
+        "maxHr": 165,
+        "cadence": 82,
+        "maxCadence": 88,
+        "speed": 9.09360008239746,
+        "maxSpeed": 11.656799697875977
+      },
+      {
+        "distance": 1.527,
+        "hr": 82,
+        "maxHr": 83,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 5.8788000583648685,
+        "maxSpeed": 6.213599824905396
+      },
+      {
+        "distance": 4.834,
+        "hr": 161,
+        "maxHr": 187,
+        "cadence": 83,
+        "maxCadence": 88,
+        "speed": 9.52199993133545,
+        "maxSpeed": 12.193200302124025
+      },
+      {
+        "distance": 6.223,
+        "hr": 176,
+        "maxHr": 187,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 10.41479959487915,
+        "maxSpeed": 12.193200302124025
+      },
+      {
+        "distance": 6.635,
+        "hr": 174,
+        "maxHr": 179,
+        "cadence": 82,
+        "maxCadence": 85,
+        "speed": 8.258399677276612,
+        "maxSpeed": 9.741600322723388
+      },
+      {
+        "distance": 7.927,
+        "hr": 180,
+        "maxHr": 187,
+        "cadence": 83,
+        "maxCadence": 86,
+        "speed": 9.684000205993653,
+        "maxSpeed": 10.41479959487915
+      },
+      {
+        "distance": 7.94,
+        "hr": 172,
+        "maxHr": 173,
+        "cadence": 55,
+        "maxCadence": 56,
+        "speed": 8.233199787139894,
+        "maxSpeed": 7.0883999347686775
+      },
+      {
+        "distance": 9.251,
+        "hr": 181,
+        "maxHr": 187,
+        "cadence": 83,
+        "maxCadence": 86,
+        "speed": 9.572399711608888,
+        "maxSpeed": 10.41479959487915
+      },
+      {
+        "distance": 9.642,
+        "hr": 174,
+        "maxHr": 182,
+        "cadence": 73,
+        "maxCadence": 85,
+        "speed": 7.812000274658203,
+        "maxSpeed": 9.439199924468994
+      },
+      {
+        "distance": 9.707,
+        "hr": 175,
+        "maxHr": 181,
+        "cadence": 40,
+        "maxCadence": 63,
+        "speed": 6.13800015449524,
+        "maxSpeed": 6.447600030899048
+      },
+      {
+        "distance": 10.625,
+        "hr": 178,
+        "maxHr": 194,
+        "cadence": 82,
+        "maxCadence": 88,
+        "speed": 9.50400037765503,
+        "maxSpeed": 13.132800006866455
+      },
+      {
+        "distance": 11.855,
+        "hr": 180,
+        "maxHr": 194,
+        "cadence": 80,
+        "maxCadence": 88,
+        "speed": 9.223200130462645,
+        "maxSpeed": 13.132800006866455
+      },
+      {
+        "distance": 11.939,
+        "hr": 179,
+        "maxHr": 188,
+        "cadence": 56,
+        "maxCadence": 58,
+        "speed": 5.7815998077392585,
+        "maxSpeed": 6.75
+      },
+      {
+        "distance": 12.499,
+        "hr": 179,
+        "maxHr": 185,
+        "cadence": 80,
+        "maxCadence": 86,
+        "speed": 8.92800006866455,
+        "maxSpeed": 9.809999656677247
+      },
+      {
+        "distance": 13.941,
+        "hr": 180,
+        "maxHr": 186,
+        "cadence": 80,
+        "maxCadence": 87,
+        "speed": 8.568000411987304,
+        "maxSpeed": 10.749600219726561
+      },
+      {
+        "distance": 14.027,
+        "hr": 174,
+        "maxHr": 183,
+        "cadence": 50,
+        "maxCadence": 60,
+        "speed": 6.080400037765504,
+        "maxSpeed": 6.75
+      },
+      {
+        "distance": 15.342,
+        "hr": 181,
+        "maxHr": 186,
+        "cadence": 84,
+        "maxCadence": 87,
+        "speed": 8.913600254058839,
+        "maxSpeed": 10.749600219726561
+      }
+    ]
   },
   {
     "activityId": "22272245826",
@@ -3203,10 +5466,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 6.175,
     "avgHr": 149,
     "maxHr": 180,
+    "minHr": 87,
     "totalKilocalories": 2011,
     "aerobicTrainingEffect": 3.0999999046325684,
     "anerobicTrainingEffect": 0.800000011920929,
     "vO2MaxValue": 52,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 4,
+    "hrTimeInZone_3": 28,
+    "hrTimeInZone_4": 6,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-5826",
     "type": "Running",
     "title": "New Delhi - Tempo",
@@ -3220,7 +5491,116 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 164.8125,
     "maxCadence": 178,
     "avgPower": 289,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 5.233,
+        "hr": 145,
+        "maxHr": 157,
+        "cadence": 84,
+        "maxCadence": 89,
+        "speed": 9.781200027465822,
+        "maxSpeed": 14.040000343322754
+      },
+      {
+        "distance": 6.846,
+        "hr": 137,
+        "maxHr": 145,
+        "cadence": 84,
+        "maxCadence": 89,
+        "speed": 9.684000205993653,
+        "maxSpeed": 12.059999656677247
+      },
+      {
+        "distance": 8.25,
+        "hr": 153,
+        "maxHr": 157,
+        "cadence": 84,
+        "maxCadence": 88,
+        "speed": 10.526400089263916,
+        "maxSpeed": 14.040000343322754
+      },
+      {
+        "distance": 8.694,
+        "hr": 148,
+        "maxHr": 151,
+        "cadence": 84,
+        "maxCadence": 87,
+        "speed": 8.892000102996827,
+        "maxSpeed": 9.975599670410157
+      },
+      {
+        "distance": 10.034,
+        "hr": 147,
+        "maxHr": 149,
+        "cadence": 83,
+        "maxCadence": 89,
+        "speed": 10.051200199127196,
+        "maxSpeed": 12.124800109863282
+      },
+      {
+        "distance": 10.451,
+        "hr": 145,
+        "maxHr": 148,
+        "cadence": 83,
+        "maxCadence": 85,
+        "speed": 8.33759994506836,
+        "maxSpeed": 11.689199924468994
+      },
+      {
+        "distance": 11.408,
+        "hr": 167,
+        "maxHr": 180,
+        "cadence": 77,
+        "maxCadence": 87,
+        "speed": 8.406000137329102,
+        "maxSpeed": 9.975599670410157
+      },
+      {
+        "distance": 11.408,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 11.412,
+        "hr": 162,
+        "maxHr": 166,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 3.214800024032593,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 11.423,
+        "hr": 157,
+        "maxHr": 158,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 6.739199924468995,
+        "maxSpeed": 6.35040020942688
+      },
+      {
+        "distance": 12.277,
+        "hr": 168,
+        "maxHr": 180,
+        "cadence": 82,
+        "maxCadence": 87,
+        "speed": 8.938800144195557,
+        "maxSpeed": 9.975599670410157
+      },
+      {
+        "distance": 12.35,
+        "hr": 166,
+        "maxHr": 175,
+        "cadence": 54,
+        "maxCadence": 57,
+        "speed": 5.382000017166138,
+        "maxSpeed": 6.685199975967407
+      }
+    ]
   },
   {
     "activityId": "22238276730",
@@ -3232,10 +5612,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 4.401,
     "avgHr": 95,
     "maxHr": 118,
+    "minHr": 77,
     "totalKilocalories": 1215,
     "aerobicTrainingEffect": 0.8999999761581421,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 52,
+    "hrTimeInZone_0": 50,
+    "hrTimeInZone_1": 10,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-6730",
     "type": "Walking",
     "title": "New Delhi Walking",
@@ -3261,10 +5649,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 8.102,
     "avgHr": 155,
     "maxHr": 172,
+    "minHr": 100,
     "totalKilocalories": 2615,
     "aerobicTrainingEffect": 3.5,
     "anerobicTrainingEffect": 0.10000000149011612,
     "vO2MaxValue": 52,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 1,
+    "hrTimeInZone_3": 36,
+    "hrTimeInZone_4": 13,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-1661",
     "type": "Running",
     "title": "New Delhi - Tempo",
@@ -3278,7 +5674,206 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 164.421875,
     "maxCadence": 177,
     "avgPower": 296,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 0.01,
+        "hr": 103,
+        "maxHr": 107,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 6.854400157928467,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 1.648,
+        "hr": 146,
+        "maxHr": 154,
+        "cadence": 82,
+        "maxCadence": 88,
+        "speed": 9.83159980773926,
+        "maxSpeed": 11.419199752807618
+      },
+      {
+        "distance": 4.933,
+        "hr": 151,
+        "maxHr": 159,
+        "cadence": 83,
+        "maxCadence": 88,
+        "speed": 10.213199615478516,
+        "maxSpeed": 13.33439998626709
+      },
+      {
+        "distance": 6.407,
+        "hr": 156,
+        "maxHr": 159,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 11.055600357055665,
+        "maxSpeed": 13.33439998626709
+      },
+      {
+        "distance": 6.813,
+        "hr": 145,
+        "maxHr": 157,
+        "cadence": 79,
+        "maxCadence": 86,
+        "speed": 8.118000411987305,
+        "maxSpeed": 10.447199821472168
+      },
+      {
+        "distance": 6.813,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.813,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.813,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.813,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.813,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.813,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.813,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.816,
+        "hr": 125,
+        "maxHr": 125,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 4.633199787139893,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 6.828,
+        "hr": 124,
+        "maxHr": 125,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 7.3547999382019045,
+        "maxSpeed": 7.491600322723389
+      },
+      {
+        "distance": 9.934,
+        "hr": 161,
+        "maxHr": 172,
+        "cadence": 84,
+        "maxCadence": 89,
+        "speed": 9.957600116729736,
+        "maxSpeed": 12.427199649810792
+      },
+      {
+        "distance": 11.284,
+        "hr": 160,
+        "maxHr": 170,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 10.126799869537352,
+        "maxSpeed": 11.520000171661378
+      },
+      {
+        "distance": 11.732,
+        "hr": 161,
+        "maxHr": 165,
+        "cadence": 84,
+        "maxCadence": 85,
+        "speed": 8.95319995880127,
+        "maxSpeed": 9.910800075531007
+      },
+      {
+        "distance": 13.09,
+        "hr": 164,
+        "maxHr": 172,
+        "cadence": 83,
+        "maxCadence": 89,
+        "speed": 10.187999725341797,
+        "maxSpeed": 12.427199649810792
+      },
+      {
+        "distance": 13.091,
+        "hr": 149,
+        "maxHr": 149,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 1.0656000137329102,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 13.103,
+        "hr": 147,
+        "maxHr": 149,
+        "cadence": 19,
+        "maxCadence": 44,
+        "speed": 6.065999794006348,
+        "maxSpeed": 6.785999965667725
+      },
+      {
+        "distance": 14.776,
+        "hr": 154,
+        "maxHr": 160,
+        "cadence": 81,
+        "maxCadence": 87,
+        "speed": 8.539199924468994,
+        "maxSpeed": 9.507600116729735
+      },
+      {
+        "distance": 16.204,
+        "hr": 155,
+        "maxHr": 160,
+        "cadence": 81,
+        "maxCadence": 87,
+        "speed": 8.445599842071534,
+        "maxSpeed": 9.507600116729735
+      }
+    ]
   },
   {
     "activityId": "22213437616",
@@ -3290,10 +5885,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 8.97,
     "avgHr": 76,
     "maxHr": 114,
+    "minHr": 54,
     "totalKilocalories": 2619,
     "aerobicTrainingEffect": 0.699999988079071,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 52,
+    "hrTimeInZone_0": 187,
+    "hrTimeInZone_1": 3,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-7616",
     "type": "Walking",
     "title": "New Delhi Walking",
@@ -3319,10 +5922,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 5.027,
     "avgHr": 148,
     "maxHr": 161,
+    "minHr": 73,
     "totalKilocalories": 1617,
     "aerobicTrainingEffect": 3.0999999046325684,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 52,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 1,
+    "hrTimeInZone_3": 28,
+    "hrTimeInZone_4": 1,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-6333",
     "type": "Running",
     "title": "New Delhi - Base",
@@ -3336,7 +5947,44 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 165.53125,
     "maxCadence": 174,
     "avgPower": 298,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 5.027,
+        "hr": 148,
+        "maxHr": 161,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 9.86040029525757,
+        "maxSpeed": 11.58840036392212
+      },
+      {
+        "distance": 5.039,
+        "hr": 74,
+        "maxHr": 75,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 5.842800092697144,
+        "maxSpeed": 7.2540003776550295
+      },
+      {
+        "distance": 5.042,
+        "hr": 75,
+        "maxHr": 75,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 10.8,
+        "maxSpeed": 7.894800281524659
+      },
+      {
+        "distance": 10.055,
+        "hr": 149,
+        "maxHr": 161,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 9.874800109863282,
+        "maxSpeed": 11.58840036392212
+      }
+    ]
   },
   {
     "activityId": "22176566819",
@@ -3348,10 +5996,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 8.6,
     "avgHr": 140,
     "maxHr": 152,
+    "minHr": 81,
     "totalKilocalories": 2627,
     "aerobicTrainingEffect": 3.0999999046325684,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 51,
+    "hrTimeInZone_0": 1,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 21,
+    "hrTimeInZone_3": 38,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-6819",
     "type": "Running",
     "title": "Bhopal - Long Run",
@@ -3365,7 +6021,44 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 166.375,
     "maxCadence": 176,
     "avgPower": 256,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 8.6,
+        "hr": 140,
+        "maxHr": 152,
+        "cadence": 83,
+        "maxCadence": 88,
+        "speed": 8.585999965667725,
+        "maxSpeed": 10.850399780273438
+      },
+      {
+        "distance": 12.118,
+        "hr": 142,
+        "maxHr": 148,
+        "cadence": 85,
+        "maxCadence": 88,
+        "speed": 9.309599876403809,
+        "maxSpeed": 10.580399608612062
+      },
+      {
+        "distance": 12.266,
+        "hr": 125,
+        "maxHr": 141,
+        "cadence": 52,
+        "maxCadence": 84,
+        "speed": 5.191200113296509,
+        "maxSpeed": 5.1732001304626465
+      },
+      {
+        "distance": 17.201,
+        "hr": 139,
+        "maxHr": 152,
+        "cadence": 84,
+        "maxCadence": 88,
+        "speed": 8.29079990386963,
+        "maxSpeed": 10.850399780273438
+      }
+    ]
   },
   {
     "activityId": "22145073505",
@@ -3377,10 +6070,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 3.32,
     "avgHr": 85,
     "maxHr": 134,
+    "minHr": 64,
     "totalKilocalories": 1035,
     "aerobicTrainingEffect": 0.6000000238418579,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 51,
+    "hrTimeInZone_0": 59,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 1,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-3505",
     "type": "Walking",
     "title": "Bhopal Walking",
@@ -3406,10 +6107,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 10.721,
     "avgHr": 87,
     "maxHr": 127,
+    "minHr": 64,
     "totalKilocalories": 1525,
     "aerobicTrainingEffect": 0.30000001192092896,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 99,
+    "hrTimeInZone_1": 10,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-0816",
     "type": "Cycling",
     "title": "Bhopal Cycling",
@@ -3435,10 +6144,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 3.971,
     "avgHr": 132,
     "maxHr": 141,
+    "minHr": 84,
     "totalKilocalories": 1123,
     "aerobicTrainingEffect": 1.600000023841858,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 32,
+    "hrTimeInZone_3": 1,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-1373",
     "type": "Running",
     "title": "Bengaluru Running",
@@ -3452,7 +6169,35 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 163.375,
     "maxCadence": 171,
     "avgPower": 214,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 0.01,
+        "hr": 85,
+        "maxHr": 85,
+        "cadence": 23,
+        "maxCadence": 54,
+        "speed": 4.05,
+        "maxSpeed": 5.241599893569947
+      },
+      {
+        "distance": 3.954,
+        "hr": 132,
+        "maxHr": 141,
+        "cadence": 82,
+        "maxCadence": 86,
+        "speed": 7.030799818038941,
+        "maxSpeed": 8.096400260925293
+      },
+      {
+        "distance": 3.971,
+        "hr": 128,
+        "maxHr": 130,
+        "cadence": 53,
+        "maxCadence": 54,
+        "speed": 3.9023999691009523,
+        "maxSpeed": 5.140799903869628
+      }
+    ]
   },
   {
     "activityId": "22021500892",
@@ -3464,10 +6209,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 0,
     "avgHr": 97,
     "maxHr": 112,
+    "minHr": 65,
     "totalKilocalories": 348,
     "aerobicTrainingEffect": 0.30000001192092896,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 9,
+    "hrTimeInZone_1": 8,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-0892",
     "type": "Indoor_cardio",
     "title": "Cardio",
@@ -3492,10 +6245,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 0,
     "avgHr": 82,
     "maxHr": 110,
+    "minHr": 38,
     "totalKilocalories": 654,
     "aerobicTrainingEffect": 0.10000000149011612,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 49,
+    "hrTimeInZone_1": 3,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-0690",
     "type": "Strength_training",
     "title": "Strength",
@@ -3520,10 +6281,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 5.066,
     "avgHr": 145,
     "maxHr": 161,
+    "minHr": 91,
     "totalKilocalories": 1630,
     "aerobicTrainingEffect": 2.700000047683716,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 50,
+    "hrTimeInZone_0": 0,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 2,
+    "hrTimeInZone_3": 27,
+    "hrTimeInZone_4": 6,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-8655",
     "type": "Running",
     "title": "Bengaluru - Recovery",
@@ -3537,7 +6306,80 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 163.0625,
     "maxCadence": 173,
     "avgPower": 256,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 2.628,
+        "hr": 139,
+        "maxHr": 151,
+        "cadence": 82,
+        "maxCadence": 87,
+        "speed": 8.279999828338623,
+        "maxSpeed": 9.33840036392212
+      },
+      {
+        "distance": 7.695,
+        "hr": 145,
+        "maxHr": 161,
+        "cadence": 82,
+        "maxCadence": 87,
+        "speed": 8.506799697875977,
+        "maxSpeed": 13.031999588012695
+      },
+      {
+        "distance": 7.697,
+        "hr": 145,
+        "maxHr": 145,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 7.379999828338623,
+        "maxSpeed": 7.15319995880127
+      },
+      {
+        "distance": 8.118,
+        "hr": 153,
+        "maxHr": 157,
+        "cadence": 79,
+        "maxCadence": 85,
+        "speed": 8.31960039138794,
+        "maxSpeed": 9.370799732208253
+      },
+      {
+        "distance": 8.118,
+        "hr": 0,
+        "maxHr": 0,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 8.125,
+        "hr": 148,
+        "maxHr": 149,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 4.014000034332276,
+        "maxSpeed": 0
+      },
+      {
+        "distance": 8.127,
+        "hr": 149,
+        "maxHr": 149,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 5.724000120162964,
+        "maxSpeed": 5.507999897003174
+      },
+      {
+        "distance": 10.133,
+        "hr": 151,
+        "maxHr": 161,
+        "cadence": 83,
+        "maxCadence": 87,
+        "speed": 8.917199993133545,
+        "maxSpeed": 13.031999588012695
+      }
+    ]
   },
   {
     "activityId": "21999204139",
@@ -3549,10 +6391,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 0,
     "avgHr": 61,
     "maxHr": 69,
+    "minHr": 52,
     "totalKilocalories": 0,
     "aerobicTrainingEffect": 0,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 20,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-4139",
     "type": "Meditation",
     "title": "Meditation",
@@ -3577,10 +6427,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 1,
     "avgHr": 107,
     "maxHr": 153,
+    "minHr": 73,
     "totalKilocalories": 1689,
     "aerobicTrainingEffect": 1.600000023841858,
     "anerobicTrainingEffect": 1.7000000476837158,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 11,
+    "hrTimeInZone_1": 34,
+    "hrTimeInZone_2": 16,
+    "hrTimeInZone_3": 2,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-0068",
     "type": "Lap_swimming",
     "title": "Pool Swim",
@@ -3606,10 +6464,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 3.406,
     "avgHr": 87,
     "maxHr": 99,
+    "minHr": 69,
     "totalKilocalories": 750,
     "aerobicTrainingEffect": 0.20000000298023224,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": 51,
+    "hrTimeInZone_0": 44,
+    "hrTimeInZone_1": 1,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-7011",
     "type": "Walking",
     "title": "Bengaluru Walking",
@@ -3635,10 +6501,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 1.075,
     "avgHr": 107,
     "maxHr": 149,
+    "minHr": 65,
     "totalKilocalories": 1810,
     "aerobicTrainingEffect": 2,
     "anerobicTrainingEffect": 1.7000000476837158,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 15,
+    "hrTimeInZone_1": 30,
+    "hrTimeInZone_2": 16,
+    "hrTimeInZone_3": 3,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-0114",
     "type": "Lap_swimming",
     "title": "Pool Swim",
@@ -3664,10 +6538,18 @@ export const mockActivityLogs: ActivityLog[] = [
     "distance": 0.004,
     "avgHr": 61,
     "maxHr": 68,
+    "minHr": 53,
     "totalKilocalories": 4,
     "aerobicTrainingEffect": 0,
     "anerobicTrainingEffect": 0,
     "vO2MaxValue": null,
+    "hrTimeInZone_0": 1,
+    "hrTimeInZone_1": 0,
+    "hrTimeInZone_2": 0,
+    "hrTimeInZone_3": 0,
+    "hrTimeInZone_4": 0,
+    "hrTimeInZone_5": 0,
+    "hrTimeInZone_6": 0,
     "id": "act-4575",
     "type": "Running",
     "title": "Bengaluru Running",
@@ -3681,7 +6563,1497 @@ export const mockActivityLogs: ActivityLog[] = [
     "avgCadence": 0,
     "maxCadence": 0,
     "avgPower": 0,
-    "timeSeries": []
+    "timeSeries": [
+      {
+        "distance": 0.004,
+        "hr": 61,
+        "maxHr": 68,
+        "cadence": 0,
+        "maxCadence": 0,
+        "speed": 0.29520000815391545,
+        "maxSpeed": 14.410799217224122
+      }
+    ]
+  }
+];
+
+export const mockRacePredictions = [
+  {
+    "date": "2026-03-01",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-01",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-01",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-01",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-01",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-02",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-02",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-03",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-03",
+    "raceTime5K": 1345,
+    "raceTime10K": 2911,
+    "raceTimeHalf": 6613,
+    "raceTimeMarathon": 14893
+  },
+  {
+    "date": "2026-03-03",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-04",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-04",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-04",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-05",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-05",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-06",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-06",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-06",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-07",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-07",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-07",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-07",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-07",
+    "raceTime5K": 1338,
+    "raceTime10K": 2909,
+    "raceTimeHalf": 6622,
+    "raceTimeMarathon": 14908
+  },
+  {
+    "date": "2026-03-08",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7330,
+    "raceTimeMarathon": 16670
+  },
+  {
+    "date": "2026-03-08",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7330,
+    "raceTimeMarathon": 16670
+  },
+  {
+    "date": "2026-03-08",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7330,
+    "raceTimeMarathon": 16670
+  },
+  {
+    "date": "2026-03-09",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-09",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-10",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16668
+  },
+  {
+    "date": "2026-03-10",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16668
+  },
+  {
+    "date": "2026-03-10",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16668
+  },
+  {
+    "date": "2026-03-11",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-11",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-12",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-12",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-12",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-13",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-13",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16669
+  },
+  {
+    "date": "2026-03-14",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16670
+  },
+  {
+    "date": "2026-03-14",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16670
+  },
+  {
+    "date": "2026-03-14",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7329,
+    "raceTimeMarathon": 16670
+  },
+  {
+    "date": "2026-03-15",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7330,
+    "raceTimeMarathon": 16671
+  },
+  {
+    "date": "2026-03-15",
+    "raceTime5K": 1446,
+    "raceTime10K": 3182,
+    "raceTimeHalf": 7330,
+    "raceTimeMarathon": 16671
+  },
+  {
+    "date": "2026-03-15",
+    "raceTime5K": 1444,
+    "raceTime10K": 3177,
+    "raceTimeHalf": 7309,
+    "raceTimeMarathon": 16602
+  },
+  {
+    "date": "2026-03-16",
+    "raceTime5K": 1444,
+    "raceTime10K": 3177,
+    "raceTimeHalf": 7309,
+    "raceTimeMarathon": 16602
+  },
+  {
+    "date": "2026-03-16",
+    "raceTime5K": 1422,
+    "raceTime10K": 3124,
+    "raceTimeHalf": 7182,
+    "raceTimeMarathon": 16281
+  },
+  {
+    "date": "2026-03-16",
+    "raceTime5K": 1422,
+    "raceTime10K": 3124,
+    "raceTimeHalf": 7182,
+    "raceTimeMarathon": 16281
+  },
+  {
+    "date": "2026-03-16",
+    "raceTime5K": 1444,
+    "raceTime10K": 3177,
+    "raceTimeHalf": 7309,
+    "raceTimeMarathon": 16602
+  },
+  {
+    "date": "2026-03-16",
+    "raceTime5K": 1444,
+    "raceTime10K": 3177,
+    "raceTimeHalf": 7309,
+    "raceTimeMarathon": 16602
+  },
+  {
+    "date": "2026-03-17",
+    "raceTime5K": 1422,
+    "raceTime10K": 3124,
+    "raceTimeHalf": 7181,
+    "raceTimeMarathon": 16279
+  },
+  {
+    "date": "2026-03-17",
+    "raceTime5K": 1422,
+    "raceTime10K": 3124,
+    "raceTimeHalf": 7181,
+    "raceTimeMarathon": 16279
+  },
+  {
+    "date": "2026-03-18",
+    "raceTime5K": 1422,
+    "raceTime10K": 3123,
+    "raceTimeHalf": 7181,
+    "raceTimeMarathon": 16278
+  },
+  {
+    "date": "2026-03-18",
+    "raceTime5K": 1422,
+    "raceTime10K": 3123,
+    "raceTimeHalf": 7181,
+    "raceTimeMarathon": 16278
+  },
+  {
+    "date": "2026-03-18",
+    "raceTime5K": 1422,
+    "raceTime10K": 3123,
+    "raceTimeHalf": 7181,
+    "raceTimeMarathon": 16278
+  },
+  {
+    "date": "2026-03-19",
+    "raceTime5K": 1422,
+    "raceTime10K": 3123,
+    "raceTimeHalf": 7180,
+    "raceTimeMarathon": 16277
+  },
+  {
+    "date": "2026-03-19",
+    "raceTime5K": 1422,
+    "raceTime10K": 3122,
+    "raceTimeHalf": 7167,
+    "raceTimeMarathon": 16221
+  },
+  {
+    "date": "2026-03-19",
+    "raceTime5K": 1422,
+    "raceTime10K": 3123,
+    "raceTimeHalf": 7180,
+    "raceTimeMarathon": 16277
+  },
+  {
+    "date": "2026-03-20",
+    "raceTime5K": 1422,
+    "raceTime10K": 3122,
+    "raceTimeHalf": 7167,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-03-20",
+    "raceTime5K": 1422,
+    "raceTime10K": 3122,
+    "raceTimeHalf": 7167,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-03-20",
+    "raceTime5K": 1422,
+    "raceTime10K": 3122,
+    "raceTimeHalf": 7167,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-03-20",
+    "raceTime5K": 1422,
+    "raceTime10K": 3122,
+    "raceTimeHalf": 7167,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-03-21",
+    "raceTime5K": 1422,
+    "raceTime10K": 3121,
+    "raceTimeHalf": 7166,
+    "raceTimeMarathon": 16218
+  },
+  {
+    "date": "2026-03-21",
+    "raceTime5K": 1422,
+    "raceTime10K": 3121,
+    "raceTimeHalf": 7166,
+    "raceTimeMarathon": 16218
+  },
+  {
+    "date": "2026-03-22",
+    "raceTime5K": 1421,
+    "raceTime10K": 3121,
+    "raceTimeHalf": 7165,
+    "raceTimeMarathon": 16215
+  },
+  {
+    "date": "2026-03-22",
+    "raceTime5K": 1421,
+    "raceTime10K": 3121,
+    "raceTimeHalf": 7165,
+    "raceTimeMarathon": 16215
+  },
+  {
+    "date": "2026-03-23",
+    "raceTime5K": 1422,
+    "raceTime10K": 3121,
+    "raceTimeHalf": 7167,
+    "raceTimeMarathon": 16219
+  },
+  {
+    "date": "2026-03-23",
+    "raceTime5K": 1418,
+    "raceTime10K": 3106,
+    "raceTimeHalf": 7119,
+    "raceTimeMarathon": 16081
+  },
+  {
+    "date": "2026-03-23",
+    "raceTime5K": 1422,
+    "raceTime10K": 3121,
+    "raceTimeHalf": 7167,
+    "raceTimeMarathon": 16219
+  },
+  {
+    "date": "2026-03-24",
+    "raceTime5K": 1419,
+    "raceTime10K": 3107,
+    "raceTimeHalf": 7121,
+    "raceTimeMarathon": 16086
+  },
+  {
+    "date": "2026-03-24",
+    "raceTime5K": 1419,
+    "raceTime10K": 3107,
+    "raceTimeHalf": 7121,
+    "raceTimeMarathon": 16086
+  },
+  {
+    "date": "2026-03-24",
+    "raceTime5K": 1384,
+    "raceTime10K": 3030,
+    "raceTimeHalf": 6939,
+    "raceTimeMarathon": 15661
+  },
+  {
+    "date": "2026-03-25",
+    "raceTime5K": 1386,
+    "raceTime10K": 3034,
+    "raceTimeHalf": 6948,
+    "raceTimeMarathon": 15682
+  },
+  {
+    "date": "2026-03-25",
+    "raceTime5K": 1386,
+    "raceTime10K": 3034,
+    "raceTimeHalf": 6948,
+    "raceTimeMarathon": 15682
+  },
+  {
+    "date": "2026-03-26",
+    "raceTime5K": 1388,
+    "raceTime10K": 3039,
+    "raceTimeHalf": 6958,
+    "raceTimeMarathon": 15703
+  },
+  {
+    "date": "2026-03-26",
+    "raceTime5K": 1388,
+    "raceTime10K": 3039,
+    "raceTimeHalf": 6958,
+    "raceTimeMarathon": 15703
+  },
+  {
+    "date": "2026-03-27",
+    "raceTime5K": 1391,
+    "raceTime10K": 3046,
+    "raceTimeHalf": 6974,
+    "raceTimeMarathon": 15739
+  },
+  {
+    "date": "2026-03-27",
+    "raceTime5K": 1391,
+    "raceTime10K": 3046,
+    "raceTimeHalf": 6974,
+    "raceTimeMarathon": 15739
+  },
+  {
+    "date": "2026-03-28",
+    "raceTime5K": 1395,
+    "raceTime10K": 3053,
+    "raceTimeHalf": 6990,
+    "raceTimeMarathon": 15775
+  },
+  {
+    "date": "2026-03-28",
+    "raceTime5K": 1395,
+    "raceTime10K": 3053,
+    "raceTimeHalf": 6990,
+    "raceTimeMarathon": 15775
+  },
+  {
+    "date": "2026-03-29",
+    "raceTime5K": 1398,
+    "raceTime10K": 3060,
+    "raceTimeHalf": 7007,
+    "raceTimeMarathon": 15810
+  },
+  {
+    "date": "2026-03-29",
+    "raceTime5K": 1398,
+    "raceTime10K": 3060,
+    "raceTimeHalf": 7007,
+    "raceTimeMarathon": 15810
+  },
+  {
+    "date": "2026-03-30",
+    "raceTime5K": 1402,
+    "raceTime10K": 3067,
+    "raceTimeHalf": 7022,
+    "raceTimeMarathon": 15845
+  },
+  {
+    "date": "2026-03-30",
+    "raceTime5K": 1402,
+    "raceTime10K": 3067,
+    "raceTimeHalf": 7022,
+    "raceTimeMarathon": 15845
+  },
+  {
+    "date": "2026-03-31",
+    "raceTime5K": 1403,
+    "raceTime10K": 3069,
+    "raceTimeHalf": 7026,
+    "raceTimeMarathon": 15852
+  },
+  {
+    "date": "2026-03-31",
+    "raceTime5K": 1403,
+    "raceTime10K": 3069,
+    "raceTimeHalf": 7026,
+    "raceTimeMarathon": 15852
+  },
+  {
+    "date": "2026-04-01",
+    "raceTime5K": 1404,
+    "raceTime10K": 3071,
+    "raceTimeHalf": 7031,
+    "raceTimeMarathon": 15863
+  },
+  {
+    "date": "2026-04-01",
+    "raceTime5K": 1404,
+    "raceTime10K": 3071,
+    "raceTimeHalf": 7031,
+    "raceTimeMarathon": 15863
+  },
+  {
+    "date": "2026-04-02",
+    "raceTime5K": 1405,
+    "raceTime10K": 3073,
+    "raceTimeHalf": 7036,
+    "raceTimeMarathon": 15873
+  },
+  {
+    "date": "2026-04-02",
+    "raceTime5K": 1405,
+    "raceTime10K": 3073,
+    "raceTimeHalf": 7036,
+    "raceTimeMarathon": 15873
+  },
+  {
+    "date": "2026-04-03",
+    "raceTime5K": 1405,
+    "raceTime10K": 3075,
+    "raceTimeHalf": 7040,
+    "raceTimeMarathon": 15883
+  },
+  {
+    "date": "2026-04-03",
+    "raceTime5K": 1405,
+    "raceTime10K": 3075,
+    "raceTimeHalf": 7040,
+    "raceTimeMarathon": 15883
+  },
+  {
+    "date": "2026-04-04",
+    "raceTime5K": 1407,
+    "raceTime10K": 3077,
+    "raceTimeHalf": 7044,
+    "raceTimeMarathon": 15892
+  },
+  {
+    "date": "2026-04-04",
+    "raceTime5K": 1407,
+    "raceTime10K": 3077,
+    "raceTimeHalf": 7044,
+    "raceTimeMarathon": 15892
+  },
+  {
+    "date": "2026-04-04",
+    "raceTime5K": 1407,
+    "raceTime10K": 3077,
+    "raceTimeHalf": 7044,
+    "raceTimeMarathon": 15892
+  },
+  {
+    "date": "2026-04-05",
+    "raceTime5K": 1408,
+    "raceTime10K": 3079,
+    "raceTimeHalf": 7049,
+    "raceTimeMarathon": 15902
+  },
+  {
+    "date": "2026-04-05",
+    "raceTime5K": 1408,
+    "raceTime10K": 3079,
+    "raceTimeHalf": 7049,
+    "raceTimeMarathon": 15902
+  },
+  {
+    "date": "2026-04-06",
+    "raceTime5K": 1409,
+    "raceTime10K": 3081,
+    "raceTimeHalf": 7052,
+    "raceTimeMarathon": 15910
+  },
+  {
+    "date": "2026-04-06",
+    "raceTime5K": 1409,
+    "raceTime10K": 3081,
+    "raceTimeHalf": 7052,
+    "raceTimeMarathon": 15910
+  },
+  {
+    "date": "2026-04-06",
+    "raceTime5K": 1409,
+    "raceTime10K": 3081,
+    "raceTimeHalf": 7052,
+    "raceTimeMarathon": 15910
+  },
+  {
+    "date": "2026-04-07",
+    "raceTime5K": 1409,
+    "raceTime10K": 3083,
+    "raceTimeHalf": 7058,
+    "raceTimeMarathon": 15922
+  },
+  {
+    "date": "2026-04-07",
+    "raceTime5K": 1409,
+    "raceTime10K": 3083,
+    "raceTimeHalf": 7058,
+    "raceTimeMarathon": 15922
+  },
+  {
+    "date": "2026-04-08",
+    "raceTime5K": 1411,
+    "raceTime10K": 3085,
+    "raceTimeHalf": 7063,
+    "raceTimeMarathon": 15933
+  },
+  {
+    "date": "2026-04-08",
+    "raceTime5K": 1411,
+    "raceTime10K": 3085,
+    "raceTimeHalf": 7063,
+    "raceTimeMarathon": 15933
+  },
+  {
+    "date": "2026-04-09",
+    "raceTime5K": 1412,
+    "raceTime10K": 3088,
+    "raceTimeHalf": 7068,
+    "raceTimeMarathon": 15944
+  },
+  {
+    "date": "2026-04-09",
+    "raceTime5K": 1412,
+    "raceTime10K": 3088,
+    "raceTimeHalf": 7068,
+    "raceTimeMarathon": 15944
+  },
+  {
+    "date": "2026-04-09",
+    "raceTime5K": 1412,
+    "raceTime10K": 3088,
+    "raceTimeHalf": 7068,
+    "raceTimeMarathon": 15944
+  },
+  {
+    "date": "2026-04-09",
+    "raceTime5K": 1412,
+    "raceTime10K": 3088,
+    "raceTimeHalf": 7068,
+    "raceTimeMarathon": 15944
+  },
+  {
+    "date": "2026-04-10",
+    "raceTime5K": 1412,
+    "raceTime10K": 3089,
+    "raceTimeHalf": 7072,
+    "raceTimeMarathon": 15952
+  },
+  {
+    "date": "2026-04-10",
+    "raceTime5K": 1412,
+    "raceTime10K": 3089,
+    "raceTimeHalf": 7072,
+    "raceTimeMarathon": 15952
+  },
+  {
+    "date": "2026-04-10",
+    "raceTime5K": 1412,
+    "raceTime10K": 3089,
+    "raceTimeHalf": 7072,
+    "raceTimeMarathon": 15952
+  },
+  {
+    "date": "2026-04-11",
+    "raceTime5K": 1413,
+    "raceTime10K": 3091,
+    "raceTimeHalf": 7075,
+    "raceTimeMarathon": 15960
+  },
+  {
+    "date": "2026-04-11",
+    "raceTime5K": 1413,
+    "raceTime10K": 3091,
+    "raceTimeHalf": 7075,
+    "raceTimeMarathon": 15960
+  },
+  {
+    "date": "2026-04-12",
+    "raceTime5K": 1414,
+    "raceTime10K": 3092,
+    "raceTimeHalf": 7079,
+    "raceTimeMarathon": 15968
+  },
+  {
+    "date": "2026-04-12",
+    "raceTime5K": 1414,
+    "raceTime10K": 3092,
+    "raceTimeHalf": 7079,
+    "raceTimeMarathon": 15968
+  },
+  {
+    "date": "2026-04-13",
+    "raceTime5K": 1415,
+    "raceTime10K": 3094,
+    "raceTimeHalf": 7083,
+    "raceTimeMarathon": 15976
+  },
+  {
+    "date": "2026-04-13",
+    "raceTime5K": 1415,
+    "raceTime10K": 3094,
+    "raceTimeHalf": 7083,
+    "raceTimeMarathon": 15976
+  },
+  {
+    "date": "2026-04-14",
+    "raceTime5K": 1416,
+    "raceTime10K": 3096,
+    "raceTimeHalf": 7085,
+    "raceTimeMarathon": 15981
+  },
+  {
+    "date": "2026-04-14",
+    "raceTime5K": 1416,
+    "raceTime10K": 3096,
+    "raceTimeHalf": 7085,
+    "raceTimeMarathon": 15981
+  },
+  {
+    "date": "2026-04-15",
+    "raceTime5K": 1416,
+    "raceTime10K": 3096,
+    "raceTimeHalf": 7086,
+    "raceTimeMarathon": 15985
+  },
+  {
+    "date": "2026-04-15",
+    "raceTime5K": 1416,
+    "raceTime10K": 3096,
+    "raceTimeHalf": 7086,
+    "raceTimeMarathon": 15985
+  },
+  {
+    "date": "2026-04-15",
+    "raceTime5K": 1416,
+    "raceTime10K": 3096,
+    "raceTimeHalf": 7086,
+    "raceTimeMarathon": 15985
+  },
+  {
+    "date": "2026-04-16",
+    "raceTime5K": 1417,
+    "raceTime10K": 3099,
+    "raceTimeHalf": 7093,
+    "raceTimeMarathon": 15998
+  },
+  {
+    "date": "2026-04-16",
+    "raceTime5K": 1417,
+    "raceTime10K": 3099,
+    "raceTimeHalf": 7093,
+    "raceTimeMarathon": 15998
+  },
+  {
+    "date": "2026-04-17",
+    "raceTime5K": 1420,
+    "raceTime10K": 3104,
+    "raceTimeHalf": 7105,
+    "raceTimeMarathon": 16025
+  },
+  {
+    "date": "2026-04-17",
+    "raceTime5K": 1420,
+    "raceTime10K": 3104,
+    "raceTimeHalf": 7105,
+    "raceTimeMarathon": 16025
+  },
+  {
+    "date": "2026-04-18",
+    "raceTime5K": 1420,
+    "raceTime10K": 3105,
+    "raceTimeHalf": 7106,
+    "raceTimeMarathon": 16028
+  },
+  {
+    "date": "2026-04-18",
+    "raceTime5K": 1420,
+    "raceTime10K": 3105,
+    "raceTimeHalf": 7106,
+    "raceTimeMarathon": 16028
+  },
+  {
+    "date": "2026-04-18",
+    "raceTime5K": 1420,
+    "raceTime10K": 3105,
+    "raceTimeHalf": 7106,
+    "raceTimeMarathon": 16028
+  },
+  {
+    "date": "2026-04-19",
+    "raceTime5K": 1420,
+    "raceTime10K": 3105,
+    "raceTimeHalf": 7107,
+    "raceTimeMarathon": 16031
+  },
+  {
+    "date": "2026-04-19",
+    "raceTime5K": 1420,
+    "raceTime10K": 3105,
+    "raceTimeHalf": 7107,
+    "raceTimeMarathon": 16031
+  },
+  {
+    "date": "2026-04-19",
+    "raceTime5K": 1420,
+    "raceTime10K": 3105,
+    "raceTimeHalf": 7107,
+    "raceTimeMarathon": 16031
+  },
+  {
+    "date": "2026-04-20",
+    "raceTime5K": 1438,
+    "raceTime10K": 3142,
+    "raceTimeHalf": 7191,
+    "raceTimeMarathon": 16213
+  },
+  {
+    "date": "2026-04-20",
+    "raceTime5K": 1433,
+    "raceTime10K": 3136,
+    "raceTimeHalf": 7181,
+    "raceTimeMarathon": 16179
+  },
+  {
+    "date": "2026-04-20",
+    "raceTime5K": 1438,
+    "raceTime10K": 3142,
+    "raceTimeHalf": 7191,
+    "raceTimeMarathon": 16213
+  },
+  {
+    "date": "2026-04-21",
+    "raceTime5K": 1443,
+    "raceTime10K": 3159,
+    "raceTimeHalf": 7231,
+    "raceTimeMarathon": 16291
+  },
+  {
+    "date": "2026-04-21",
+    "raceTime5K": 1443,
+    "raceTime10K": 3159,
+    "raceTimeHalf": 7231,
+    "raceTimeMarathon": 16291
+  },
+  {
+    "date": "2026-04-21",
+    "raceTime5K": 1443,
+    "raceTime10K": 3159,
+    "raceTimeHalf": 7231,
+    "raceTimeMarathon": 16291
+  },
+  {
+    "date": "2026-04-22",
+    "raceTime5K": 1444,
+    "raceTime10K": 3160,
+    "raceTimeHalf": 7232,
+    "raceTimeMarathon": 16293
+  },
+  {
+    "date": "2026-04-22",
+    "raceTime5K": 1444,
+    "raceTime10K": 3160,
+    "raceTimeHalf": 7232,
+    "raceTimeMarathon": 16293
+  },
+  {
+    "date": "2026-04-23",
+    "raceTime5K": 1444,
+    "raceTime10K": 3161,
+    "raceTimeHalf": 7234,
+    "raceTimeMarathon": 16295
+  },
+  {
+    "date": "2026-04-23",
+    "raceTime5K": 1444,
+    "raceTime10K": 3161,
+    "raceTimeHalf": 7234,
+    "raceTimeMarathon": 16295
+  },
+  {
+    "date": "2026-04-24",
+    "raceTime5K": 1444,
+    "raceTime10K": 3161,
+    "raceTimeHalf": 7234,
+    "raceTimeMarathon": 16297
+  },
+  {
+    "date": "2026-04-24",
+    "raceTime5K": 1447,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7247,
+    "raceTimeMarathon": 16333
+  },
+  {
+    "date": "2026-04-24",
+    "raceTime5K": 1444,
+    "raceTime10K": 3161,
+    "raceTimeHalf": 7234,
+    "raceTimeMarathon": 16297
+  },
+  {
+    "date": "2026-04-25",
+    "raceTime5K": 1447,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16335
+  },
+  {
+    "date": "2026-04-25",
+    "raceTime5K": 1447,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16335
+  },
+  {
+    "date": "2026-04-26",
+    "raceTime5K": 1448,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16335
+  },
+  {
+    "date": "2026-04-26",
+    "raceTime5K": 1448,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16335
+  },
+  {
+    "date": "2026-04-26",
+    "raceTime5K": 1448,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16335
+  },
+  {
+    "date": "2026-04-26",
+    "raceTime5K": 1448,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16335
+  },
+  {
+    "date": "2026-04-27",
+    "raceTime5K": 1448,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16336
+  },
+  {
+    "date": "2026-04-27",
+    "raceTime5K": 1447,
+    "raceTime10K": 3164,
+    "raceTimeHalf": 7247,
+    "raceTimeMarathon": 16330
+  },
+  {
+    "date": "2026-04-27",
+    "raceTime5K": 1448,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16336
+  },
+  {
+    "date": "2026-04-28",
+    "raceTime5K": 1447,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7247,
+    "raceTimeMarathon": 16332
+  },
+  {
+    "date": "2026-04-28",
+    "raceTime5K": 1447,
+    "raceTime10K": 3165,
+    "raceTimeHalf": 7247,
+    "raceTimeMarathon": 16332
+  },
+  {
+    "date": "2026-04-28",
+    "raceTime5K": 1444,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7222,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-04-29",
+    "raceTime5K": 1445,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7221,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-04-29",
+    "raceTime5K": 1445,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7221,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-04-29",
+    "raceTime5K": 1445,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7221,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-04-30",
+    "raceTime5K": 1445,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7222,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-04-30",
+    "raceTime5K": 1445,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7222,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-05-01",
+    "raceTime5K": 1445,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7221,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-05-01",
+    "raceTime5K": 1446,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7215,
+    "raceTimeMarathon": 16218
+  },
+  {
+    "date": "2026-05-01",
+    "raceTime5K": 1446,
+    "raceTime10K": 3157,
+    "raceTimeHalf": 7215,
+    "raceTimeMarathon": 16218
+  },
+  {
+    "date": "2026-05-01",
+    "raceTime5K": 1445,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7221,
+    "raceTimeMarathon": 16238
+  },
+  {
+    "date": "2026-05-02",
+    "raceTime5K": 1446,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7215,
+    "raceTimeMarathon": 16218
+  },
+  {
+    "date": "2026-05-02",
+    "raceTime5K": 1446,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7215,
+    "raceTimeMarathon": 16218
+  },
+  {
+    "date": "2026-05-02",
+    "raceTime5K": 1446,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7215,
+    "raceTimeMarathon": 16218
+  },
+  {
+    "date": "2026-05-03",
+    "raceTime5K": 1446,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7216,
+    "raceTimeMarathon": 16219
+  },
+  {
+    "date": "2026-05-03",
+    "raceTime5K": 1446,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7216,
+    "raceTimeMarathon": 16219
+  },
+  {
+    "date": "2026-05-03",
+    "raceTime5K": 1446,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7216,
+    "raceTimeMarathon": 16219
+  },
+  {
+    "date": "2026-05-04",
+    "raceTime5K": 1447,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7216,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-05-04",
+    "raceTime5K": 1447,
+    "raceTime10K": 3158,
+    "raceTimeHalf": 7216,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-05-05",
+    "raceTime5K": 1447,
+    "raceTime10K": 3159,
+    "raceTimeHalf": 7217,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-05-05",
+    "raceTime5K": 1447,
+    "raceTime10K": 3159,
+    "raceTimeHalf": 7217,
+    "raceTimeMarathon": 16220
+  },
+  {
+    "date": "2026-05-06",
+    "raceTime5K": 1448,
+    "raceTime10K": 3159,
+    "raceTimeHalf": 7218,
+    "raceTimeMarathon": 16223
+  },
+  {
+    "date": "2026-05-06",
+    "raceTime5K": 1448,
+    "raceTime10K": 3159,
+    "raceTimeHalf": 7218,
+    "raceTimeMarathon": 16223
+  },
+  {
+    "date": "2026-05-07",
+    "raceTime5K": 1448,
+    "raceTime10K": 3160,
+    "raceTimeHalf": 7219,
+    "raceTimeMarathon": 16225
+  },
+  {
+    "date": "2026-05-07",
+    "raceTime5K": 1448,
+    "raceTime10K": 3160,
+    "raceTimeHalf": 7219,
+    "raceTimeMarathon": 16225
+  },
+  {
+    "date": "2026-05-07",
+    "raceTime5K": 1448,
+    "raceTime10K": 3160,
+    "raceTimeHalf": 7219,
+    "raceTimeMarathon": 16225
+  },
+  {
+    "date": "2026-05-08",
+    "raceTime5K": 1449,
+    "raceTime10K": 3160,
+    "raceTimeHalf": 7220,
+    "raceTimeMarathon": 16227
+  },
+  {
+    "date": "2026-05-08",
+    "raceTime5K": 1449,
+    "raceTime10K": 3160,
+    "raceTimeHalf": 7220,
+    "raceTimeMarathon": 16227
+  },
+  {
+    "date": "2026-05-09",
+    "raceTime5K": 1449,
+    "raceTime10K": 3162,
+    "raceTimeHalf": 7222,
+    "raceTimeMarathon": 16231
+  },
+  {
+    "date": "2026-05-09",
+    "raceTime5K": 1449,
+    "raceTime10K": 3162,
+    "raceTimeHalf": 7222,
+    "raceTimeMarathon": 16231
+  },
+  {
+    "date": "2026-05-09",
+    "raceTime5K": 1449,
+    "raceTime10K": 3162,
+    "raceTimeHalf": 7222,
+    "raceTimeMarathon": 16231
+  },
+  {
+    "date": "2026-05-10",
+    "raceTime5K": 1450,
+    "raceTime10K": 3163,
+    "raceTimeHalf": 7224,
+    "raceTimeMarathon": 16234
+  },
+  {
+    "date": "2026-05-10",
+    "raceTime5K": 1450,
+    "raceTime10K": 3163,
+    "raceTimeHalf": 7224,
+    "raceTimeMarathon": 16234
+  },
+  {
+    "date": "2026-05-10",
+    "raceTime5K": 1450,
+    "raceTime10K": 3163,
+    "raceTimeHalf": 7224,
+    "raceTimeMarathon": 16234
+  },
+  {
+    "date": "2026-05-11",
+    "raceTime5K": 1450,
+    "raceTime10K": 3163,
+    "raceTimeHalf": 7225,
+    "raceTimeMarathon": 16237
+  },
+  {
+    "date": "2026-05-11",
+    "raceTime5K": 1450,
+    "raceTime10K": 3163,
+    "raceTimeHalf": 7225,
+    "raceTimeMarathon": 16237
+  },
+  {
+    "date": "2026-05-11",
+    "raceTime5K": 1450,
+    "raceTime10K": 3163,
+    "raceTimeHalf": 7225,
+    "raceTimeMarathon": 16237
+  },
+  {
+    "date": "2026-05-12",
+    "raceTime5K": 1451,
+    "raceTime10K": 3164,
+    "raceTimeHalf": 7228,
+    "raceTimeMarathon": 16242
+  },
+  {
+    "date": "2026-05-12",
+    "raceTime5K": 1451,
+    "raceTime10K": 3164,
+    "raceTimeHalf": 7228,
+    "raceTimeMarathon": 16242
+  },
+  {
+    "date": "2026-05-13",
+    "raceTime5K": 1451,
+    "raceTime10K": 3166,
+    "raceTimeHalf": 7230,
+    "raceTimeMarathon": 16247
+  },
+  {
+    "date": "2026-05-13",
+    "raceTime5K": 1451,
+    "raceTime10K": 3166,
+    "raceTimeHalf": 7230,
+    "raceTimeMarathon": 16247
+  },
+  {
+    "date": "2026-05-14",
+    "raceTime5K": 1452,
+    "raceTime10K": 3167,
+    "raceTimeHalf": 7233,
+    "raceTimeMarathon": 16252
+  },
+  {
+    "date": "2026-05-14",
+    "raceTime5K": 1452,
+    "raceTime10K": 3167,
+    "raceTimeHalf": 7233,
+    "raceTimeMarathon": 16252
+  },
+  {
+    "date": "2026-05-15",
+    "raceTime5K": 1453,
+    "raceTime10K": 3168,
+    "raceTimeHalf": 7236,
+    "raceTimeMarathon": 16259
+  },
+  {
+    "date": "2026-05-15",
+    "raceTime5K": 1453,
+    "raceTime10K": 3168,
+    "raceTimeHalf": 7236,
+    "raceTimeMarathon": 16259
+  },
+  {
+    "date": "2026-05-15",
+    "raceTime5K": 1453,
+    "raceTime10K": 3168,
+    "raceTimeHalf": 7236,
+    "raceTimeMarathon": 16259
+  },
+  {
+    "date": "2026-05-16",
+    "raceTime5K": 1454,
+    "raceTime10K": 3170,
+    "raceTimeHalf": 7239,
+    "raceTimeMarathon": 16266
+  },
+  {
+    "date": "2026-05-16",
+    "raceTime5K": 1454,
+    "raceTime10K": 3170,
+    "raceTimeHalf": 7239,
+    "raceTimeMarathon": 16266
+  },
+  {
+    "date": "2026-05-17",
+    "raceTime5K": 1454,
+    "raceTime10K": 3172,
+    "raceTimeHalf": 7242,
+    "raceTimeMarathon": 16273
+  },
+  {
+    "date": "2026-05-17",
+    "raceTime5K": 1454,
+    "raceTime10K": 3172,
+    "raceTimeHalf": 7242,
+    "raceTimeMarathon": 16273
+  },
+  {
+    "date": "2026-05-18",
+    "raceTime5K": 1455,
+    "raceTime10K": 3173,
+    "raceTimeHalf": 7245,
+    "raceTimeMarathon": 16279
+  },
+  {
+    "date": "2026-05-18",
+    "raceTime5K": 1455,
+    "raceTime10K": 3173,
+    "raceTimeHalf": 7245,
+    "raceTimeMarathon": 16279
+  },
+  {
+    "date": "2026-05-19",
+    "raceTime5K": 1457,
+    "raceTime10K": 3175,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16287
+  },
+  {
+    "date": "2026-05-19",
+    "raceTime5K": 1457,
+    "raceTime10K": 3175,
+    "raceTimeHalf": 7249,
+    "raceTimeMarathon": 16287
+  },
+  {
+    "date": "2026-05-20",
+    "raceTime5K": 1457,
+    "raceTime10K": 3176,
+    "raceTimeHalf": 7253,
+    "raceTimeMarathon": 16296
+  },
+  {
+    "date": "2026-05-20",
+    "raceTime5K": 1457,
+    "raceTime10K": 3176,
+    "raceTimeHalf": 7253,
+    "raceTimeMarathon": 16296
+  },
+  {
+    "date": "2026-05-20",
+    "raceTime5K": 1457,
+    "raceTime10K": 3176,
+    "raceTimeHalf": 7253,
+    "raceTimeMarathon": 16296
   }
 ];
 
